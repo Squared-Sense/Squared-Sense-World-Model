@@ -1,0 +1,95 @@
+\relax 
+\citation{hafner2023dreamerv3,baker2022vpt}
+\citation{guss2019minerl,fan2022minedojo}
+\@writefile{toc}{\contentsline {title}{Squared Sense: Multi-LOD 3D Voxel Representation Learning for Embodied World Models}{1}{}\protected@file@percent }
+\@writefile{toc}{\authcount {2}}
+\@writefile{toc}{\contentsline {author}{Aryan Mishra\unskip {} \and Krishna Sharma}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{}\protected@file@percent }
+\citation{ha2018worldmodels,wang2023voyager}
+\citation{baker2022vpt}
+\citation{guss2019minerl}
+\citation{fan2022minedojo}
+\citation{wang2023voyager}
+\citation{schulman2017ppo}
+\citation{hafner2023dreamerv3}
+\citation{he2022mae}
+\citation{lecun2022path}
+\citation{assran2023ijepa}
+\citation{bardes2024vjepa}
+\citation{grill2020byol}
+\citation{zbontar2021barlow}
+\citation{bardes2022vicreg}
+\citation{garrido2023rankme}
+\citation{lecun2022path}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}3D Voxel Representations and Embodied Minecraft Agents}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Self-Supervised World Models and JEPAs}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Methodology}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Multi-LOD Concentric Voxel Schema}{2}{}\protected@file@percent }
+\citation{liu2018coordconv}
+\citation{liu2022convnet}
+\citation{ba2016layernorm}
+\citation{hu2018squeeze}
+\citation{vaswani2017attention}
+\citation{bardes2022vicreg}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Semantic 16-channel voxel schema grouped by spatial pooling rule}}{3}{}\protected@file@percent }
+\newlabel{tab:schema}{{1}{3}{}{table.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Concentric multi-LOD voxel shell extraction on \texttt  {Stony Peaks}, showing the agent bounding box (cyan) and Channel-8 waypoint beacon (red) across (a) $1\times $, (b) $2\times $, and (c) $4\times $ scales}}{3}{}\protected@file@percent }
+\newlabel{fig:lod_shells}{{1}{3}{}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Siamese 3D ConvNeXt Encoder and Spatial JEPA}{3}{}\protected@file@percent }
+\citation{loshchilov2019adamw}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Event-Driven Shell Gating}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Dual-LSTM Temporal Integrator with 3D Ego-Motion Shift}{4}{}\protected@file@percent }
+\citation{garrido2023rankme}
+\citation{schulman2017ppo}
+\citation{anderson2018spl}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Experimental Setup}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Datasets, Environments, and Models}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Evaluation Protocols and Metrics}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Results and Analysis}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Representation Probes, Scaling, and Temporal Dynamics}{5}{}\protected@file@percent }
+\citation{bardes2022vicreg,garrido2023rankme}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Frozen representation probes and multi-step rollout ($h=4$) on held-out episodes}}{6}{}\protected@file@percent }
+\newlabel{tab:probes}{{2}{6}{}{table.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Zero-retraining \textbf  {M1} temporal dynamics and ego-motion shift ablation}}{6}{}\protected@file@percent }
+\newlabel{tab:dynamics}{{3}{6}{}{table.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Closed-Loop Navigation and Event-Driven Gating Pareto Frontier}{6}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Stage 1B validation RankMe and IDM loss convergence (a) and held-out 4-step rollout comparison (b)}}{7}{}\protected@file@percent }
+\newlabel{fig:training}{{2}{7}{}{figure.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Closed-loop navigation across synthetic, real-world (\textbf  {RL1}--\textbf  {RL4}), and zero-shot biomes ($N=20$; $N=10$ on debug bridge)}}{7}{}\protected@file@percent }
+\newlabel{tab:navigation}{{4}{7}{}{table.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusion and Future Work}{7}{}\protected@file@percent }
+\bibstyle{splncs04}
+\bibdata{references}
+\bibcite{anderson2018spl}{1}
+\bibcite{assran2023ijepa}{2}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Zero-shot cross-biome egocentric voxel observations and agent trajectories across (a) \texttt  {Lush Caves}, (b) \texttt  {Dripstone Caves}, and (c) \texttt  {Forest Biome}}}{8}{}\protected@file@percent }
+\newlabel{fig:biomes}{{3}{8}{}{figure.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Event-Driven Shell Gating Pareto frontier on \textbf  {M1} (\textbf  {RL1}, $N=20$ episodes)}}{8}{}\protected@file@percent }
+\newlabel{tab:pareto}{{5}{8}{}{table.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{Limitations and Future Work.}{8}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Acknowledgments.}{8}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Disclosure of Interests.}{8}{}\protected@file@percent }
+\bibcite{ba2016layernorm}{3}
+\bibcite{baker2022vpt}{4}
+\bibcite{bardes2024vjepa}{5}
+\bibcite{bardes2022vicreg}{6}
+\bibcite{fan2022minedojo}{7}
+\bibcite{garrido2023rankme}{8}
+\bibcite{grill2020byol}{9}
+\bibcite{guss2019minerl}{10}
+\bibcite{ha2018worldmodels}{11}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Event-Driven Shell Gating Pareto frontier on \textbf  {RL1} (a) and XLA scaling vs.\ uniform $32^3$ \textbf  {B4} (b)}}{9}{}\protected@file@percent }
+\newlabel{fig:gating}{{4}{9}{}{figure.4}{}}
+\bibcite{hafner2023dreamerv3}{12}
+\bibcite{he2022mae}{13}
+\bibcite{hu2018squeeze}{14}
+\bibcite{lecun2022path}{15}
+\bibcite{liu2018coordconv}{16}
+\bibcite{liu2022convnet}{17}
+\bibcite{loshchilov2019adamw}{18}
+\bibcite{schulman2017ppo}{19}
+\bibcite{vaswani2017attention}{20}
+\bibcite{wang2023voyager}{21}
+\bibcite{zbontar2021barlow}{22}
+\gdef \@abspage@last{10}

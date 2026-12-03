@@ -257,3 +257,283 @@
 [2026-11-26 02:28:09] [Nav Eval] [Eval Courses | Step 18/20] SR%: 16.6667 | SPL: 0.1667 | WPs: 3 | Haz%: 0.0000 | 74.68s/step | Elapsed: 22m24s | ETA: 02m29s
 [2026-11-26 02:29:37] [Nav Eval] [Eval Courses | Step 19/20] SR%: 15.7895 | SPL: 0.1579 | WPs: 3 | Haz%: 0.0000 | 75.38s/step | Elapsed: 23m52s | ETA: 01m15s
 [2026-11-26 02:31:00] [Nav Eval] [Eval Courses | Step 20/20] SR%: 15.0000 | SPL: 0.1500 | WPs: 3 | Haz%: 0.0000 | 75.73s/step | Elapsed: 25m15s
+[2026-11-26 11:00:28] [Nav Eval] [Eval Courses | Step 01/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 100.0000 |  5.27s/step | Elapsed: 05s | ETA: 01m40s
+[2026-11-26 11:03:51] [Nav Eval] [Eval Courses | Step 02/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 50.0000 | 103.97s/step | Elapsed: 03m28s | ETA: 31m11s
+[2026-11-26 11:03:57] [Nav Eval] [Eval Courses | Step 03/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 66.6667 | 71.23s/step | Elapsed: 03m34s | ETA: 20m11s
+[2026-11-26 11:04:49] [Nav Eval] [Eval Courses | Step 04/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 75.0000 | 66.42s/step | Elapsed: 04m26s | ETA: 17m43s
+[2026-11-26 11:08:08] [Nav Eval] [Eval Courses | Step 05/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 80.0000 | 92.94s/step | Elapsed: 07m45s | ETA: 23m14s
+[2026-11-26 11:11:51] [Nav Eval] [Eval Courses | Step 06/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 66.6667 | 114.66s/step | Elapsed: 11m28s | ETA: 26m45s
+[2026-11-26 11:14:03] [Nav Eval] [Eval Courses | Step 07/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 71.4286 | 117.08s/step | Elapsed: 13m40s | ETA: 25m22s
+[2026-11-26 11:17:41] [Nav Eval] [Eval Courses | Step 08/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 75.0000 | 129.74s/step | Elapsed: 17m18s | ETA: 25m57s
+[2026-11-26 11:21:24] [Nav Eval] [Eval Courses | Step 09/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 77.7778 | 140.15s/step | Elapsed: 21m01s | ETA: 25m42s
+[2026-11-26 11:21:36] [Nav Eval] [Eval Courses | Step 10/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 80.0000 | 127.28s/step | Elapsed: 21m13s | ETA: 21m13s
+[2026-11-26 11:49:28] [Nav Eval] [Eval Courses | Step 11/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 72.7273 | 267.73s/step | Elapsed: 49m05s | ETA: 40m10s
+[2026-11-26 11:49:30] [Nav Eval] [Eval Courses | Step 12/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 75.0000 | 245.62s/step | Elapsed: 49m07s | ETA: 32m45s
+[2026-11-26 11:52:31] [Nav Eval] [Eval Courses | Step 13/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 69.2308 | 240.60s/step | Elapsed: 52m08s | ETA: 28m04s
+[2026-11-26 12:21:23] [Nav Eval] [Eval Courses | Step 14/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 64.2857 | 347.16s/step | Elapsed: 1h21m | ETA: 34m43s
+[2026-11-26 12:26:21] [Nav Eval] [Eval Courses | Step 15/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 60.0000 | 343.88s/step | Elapsed: 1h25m | ETA: 28m39s
+[2026-11-26 12:26:25] [Nav Eval] [Eval Courses | Step 16/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 62.5000 | 322.64s/step | Elapsed: 1h26m | ETA: 21m31s
+[2026-11-26 12:31:10] [Nav Eval] [Eval Courses | Step 17/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 58.8235 | 320.43s/step | Elapsed: 1h30m | ETA: 16m01s
+[2026-11-26 12:35:48] [Nav Eval] [Eval Courses | Step 18/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 55.5556 | 318.03s/step | Elapsed: 1h35m | ETA: 10m36s
+[2026-11-26 12:37:05] [Nav Eval] [Eval Courses | Step 19/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 57.8947 | 305.37s/step | Elapsed: 1h36m | ETA: 05m05s
+[2026-11-26 12:44:40] [Nav Eval] [Eval Courses | Step 20/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 60.0000 | 312.87s/step | Elapsed: 1h44m
+[2026-11-26 19:21:51] [Nav Eval] [Eval Courses | Step 01/20] ( 5.0%) |  7.02s/step | Elapsed: 07s | ETA: 02m13s | SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 100.0000
+[2026-11-26 19:22:58] [Nav Eval] [Eval Courses | Step 01/20] ( 5.0%) | 61.36s/step | Elapsed: 01m01s | ETA: 19m26s | SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 0.0000
+[2026-11-26 19:24:02] [Nav Eval] [Eval Courses | Step 02/20] (10.0%) | 62.37s/step | Elapsed: 02m05s | ETA: 18m43s | SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 0.0000
+[2026-11-26 19:24:33] [Nav Eval] [Eval Courses | Step 02/20] (10.0%) | 84.86s/step | Elapsed: 02m50s | ETA: 25m27s | SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 50.0000
+[2026-11-26 19:24:41] [Nav Eval] [Eval Courses | Step 03/20] (15.0%) | 58.96s/step | Elapsed: 02m57s | ETA: 16m42s | SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 66.6667
+[2026-11-26 19:25:07] [Nav Eval] [Eval Courses | Step 03/20] (15.0%) | 63.17s/step | Elapsed: 03m10s | ETA: 17m54s | SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 0.0000
+[2026-11-26 19:26:19] [Nav Eval] [Eval Courses | Step 04/20] (20.0%) | 65.43s/step | Elapsed: 04m22s | ETA: 17m27s | SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 0.0000
+[2026-11-26 19:27:30] [Nav Eval] [Eval Courses | Step 05/20] (25.0%) | 66.52s/step | Elapsed: 05m33s | ETA: 16m38s | SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 0.0000
+[2026-11-26 19:27:42] [Nav Eval] [Eval Courses | Step 04/20] (20.0%) | 89.69s/step | Elapsed: 05m59s | ETA: 23m55s | SR%: 0.0000 | SPL: 0.0000 | WPs: 2 | Haz%: 50.0000
+[2026-11-26 19:28:10] [Nav Eval] [Eval Courses | Step 05/20] (25.0%) | 77.18s/step | Elapsed: 06m26s | ETA: 19m18s | SR%: 0.0000 | SPL: 0.0000 | WPs: 4 | Haz%: 60.0000
+[2026-11-26 19:28:16] [Nav Eval] [Eval Courses | Step 06/20] (30.0%) | 65.31s/step | Elapsed: 06m32s | ETA: 15m14s | SR%: 0.0000 | SPL: 0.0000 | WPs: 5 | Haz%: 66.6667
+[2026-11-26 19:28:39] [Nav Eval] [Eval Courses | Step 06/20] (30.0%) | 66.91s/step | Elapsed: 06m41s | ETA: 15m37s | SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 0.0000
+[2026-11-26 19:29:44] [Nav Eval] [Eval Courses | Step 07/20] (35.0%) | 66.66s/step | Elapsed: 07m47s | ETA: 14m27s | SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 0.0000
+[2026-11-26 19:31:01] [Nav Eval] [Eval Courses | Step 08/20] (40.0%) | 67.97s/step | Elapsed: 09m04s | ETA: 13m36s | SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 0.0000
+[2026-11-26 19:31:26] [Nav Eval] [Eval Courses | Step 07/20] (35.0%) | 83.22s/step | Elapsed: 09m43s | ETA: 18m02s | SR%: 0.0000 | SPL: 0.0000 | WPs: 9 | Haz%: 57.1429
+[2026-11-26 19:32:18] [Nav Eval] [Eval Courses | Step 09/20] (45.0%) | 69.02s/step | Elapsed: 10m21s | ETA: 12m39s | SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 0.0000
+[2026-11-26 19:33:33] [Nav Eval] [Eval Courses | Step 10/20] (50.0%) | 69.56s/step | Elapsed: 11m36s | ETA: 11m36s | SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 0.0000
+[2026-11-26 19:33:33] [Nav Eval] [Eval Courses | Step 11/20] (55.0%) | 63.28s/step | Elapsed: 11m36s | ETA: 09m30s | SR%: 9.0909 | SPL: 0.0909 | WPs: 1 | Haz%: 0.0000
+[2026-11-26 19:34:51] [Nav Eval] [Eval Courses | Step 12/20] (60.0%) | 64.52s/step | Elapsed: 12m54s | ETA: 08m36s | SR%: 8.3333 | SPL: 0.0833 | WPs: 1 | Haz%: 0.0000
+[2026-11-26 19:34:55] [Nav Eval] [Eval Courses | Step 08/20] (40.0%) | 98.95s/step | Elapsed: 13m12s | ETA: 19m47s | SR%: 0.0000 | SPL: 0.0000 | WPs: 9 | Haz%: 62.5000
+[2026-11-26 19:36:09] [Nav Eval] [Eval Courses | Step 13/20] (65.0%) | 65.53s/step | Elapsed: 14m12s | ETA: 07m39s | SR%: 7.6923 | SPL: 0.0769 | WPs: 1 | Haz%: 0.0000
+[2026-11-26 19:37:37] [Nav Eval] [Eval Courses | Step 14/20] (70.0%) | 67.15s/step | Elapsed: 15m40s | ETA: 06m43s | SR%: 7.1429 | SPL: 0.0714 | WPs: 1 | Haz%: 0.0000
+[2026-11-26 19:38:30] [Nav Eval] [Eval Courses | Step 09/20] (45.0%) | 111.79s/step | Elapsed: 16m46s | ETA: 20m30s | SR%: 0.0000 | SPL: 0.0000 | WPs: 9 | Haz%: 55.5556
+[2026-11-26 19:38:48] [Nav Eval] [Eval Courses | Step 10/20] (50.0%) | 102.41s/step | Elapsed: 17m04s | ETA: 17m04s | SR%: 0.0000 | SPL: 0.0000 | WPs: 11 | Haz%: 60.0000
+[2026-11-26 19:38:57] [Nav Eval] [Eval Courses | Step 15/20] (75.0%) | 67.99s/step | Elapsed: 17m00s | ETA: 05m40s | SR%: 6.6667 | SPL: 0.0667 | WPs: 1 | Haz%: 0.0000
+[2026-11-26 19:40:13] [Nav Eval] [Eval Courses | Step 16/20] (80.0%) | 68.53s/step | Elapsed: 18m16s | ETA: 04m34s | SR%: 6.2500 | SPL: 0.0625 | WPs: 1 | Haz%: 0.0000
+[2026-11-26 19:41:28] [Nav Eval] [Eval Courses | Step 17/20] (85.0%) | 68.86s/step | Elapsed: 19m31s | ETA: 03m27s | SR%: 5.8824 | SPL: 0.0588 | WPs: 1 | Haz%: 0.0000
+[2026-11-26 19:42:01] [Nav Eval] [Eval Courses | Step 11/20] (55.0%) | 110.68s/step | Elapsed: 20m18s | ETA: 16m36s | SR%: 0.0000 | SPL: 0.0000 | WPs: 14 | Haz%: 63.6364
+[2026-11-26 19:42:06] [Nav Eval] [Eval Courses | Step 12/20] (60.0%) | 101.85s/step | Elapsed: 20m22s | ETA: 13m35s | SR%: 0.0000 | SPL: 0.0000 | WPs: 14 | Haz%: 66.6667
+[2026-11-26 19:42:45] [Nav Eval] [Eval Courses | Step 18/20] (90.0%) | 69.35s/step | Elapsed: 20m48s | ETA: 02m19s | SR%: 5.5556 | SPL: 0.0556 | WPs: 1 | Haz%: 0.0000
+[2026-11-26 19:43:58] [Nav Eval] [Eval Courses | Step 19/20] (95.0%) | 69.55s/step | Elapsed: 22m01s | ETA: 01m10s | SR%: 5.2632 | SPL: 0.0526 | WPs: 1 | Haz%: 0.0000
+[2026-11-26 19:45:12] [Nav Eval] [Eval Courses | Step 20/20] (100.0%) | 69.73s/step | Elapsed: 23m15s | ETA: 00s | SR%: 5.0000 | SPL: 0.0500 | WPs: 1 | Haz%: 0.0000
+[2026-11-26 19:45:12] [Nav Eval] [Eval Courses | Step 13/20] (65.0%) | 108.31s/step | Elapsed: 23m28s | ETA: 12m38s | SR%: 0.0000 | SPL: 0.0000 | WPs: 15 | Haz%: 61.5385
+[2026-11-26 19:46:36] [Nav Eval] [Eval Courses | Step 01/20] ( 5.0%) |  4.45s/step | Elapsed: 04s | ETA: 01m24s | SR%: 100.0000 | SPL: 1.0000 | WPs: 1 | Haz%: 0.0000
+[2026-11-26 19:46:38] [Nav Eval] [Eval Courses | Step 02/20] (10.0%) |  3.35s/step | Elapsed: 07s | ETA: 01m00s | SR%: 100.0000 | SPL: 1.0000 | WPs: 2 | Haz%: 0.0000
+[2026-11-26 19:46:41] [Nav Eval] [Eval Courses | Step 03/20] (15.0%) |  3.16s/step | Elapsed: 09s | ETA: 54s | SR%: 100.0000 | SPL: 0.9428 | WPs: 3 | Haz%: 0.0000
+[2026-11-26 19:46:43] [Nav Eval] [Eval Courses | Step 04/20] (20.0%) |  2.81s/step | Elapsed: 11s | ETA: 45s | SR%: 100.0000 | SPL: 0.9571 | WPs: 4 | Haz%: 0.0000
+[2026-11-26 19:46:43] [Nav Eval] [Eval Courses | Step 05/20] (25.0%) |  2.38s/step | Elapsed: 12s | ETA: 36s | SR%: 100.0000 | SPL: 0.9657 | WPs: 5 | Haz%: 0.0000
+[2026-11-26 19:46:46] [Nav Eval] [Eval Courses | Step 06/20] (30.0%) |  2.39s/step | Elapsed: 14s | ETA: 33s | SR%: 100.0000 | SPL: 0.9714 | WPs: 6 | Haz%: 0.0000
+[2026-11-26 19:46:47] [Nav Eval] [Eval Courses | Step 07/20] (35.0%) |  2.23s/step | Elapsed: 16s | ETA: 29s | SR%: 100.0000 | SPL: 0.9755 | WPs: 7 | Haz%: 0.0000
+[2026-11-26 19:46:49] [Nav Eval] [Eval Courses | Step 08/20] (40.0%) |  2.18s/step | Elapsed: 17s | ETA: 26s | SR%: 100.0000 | SPL: 0.9786 | WPs: 8 | Haz%: 0.0000
+[2026-11-26 19:46:51] [Nav Eval] [Eval Courses | Step 09/20] (45.0%) |  2.18s/step | Elapsed: 20s | ETA: 24s | SR%: 100.0000 | SPL: 0.9600 | WPs: 9 | Haz%: 0.0000
+[2026-11-26 19:46:53] [Nav Eval] [Eval Courses | Step 10/20] (50.0%) |  2.11s/step | Elapsed: 21s | ETA: 21s | SR%: 100.0000 | SPL: 0.9640 | WPs: 10 | Haz%: 0.0000
+[2026-11-26 19:46:53] [Nav Eval] [Eval Courses | Step 11/20] (55.0%) |  1.95s/step | Elapsed: 21s | ETA: 18s | SR%: 100.0000 | SPL: 0.9673 | WPs: 11 | Haz%: 0.0000
+[2026-11-26 19:46:55] [Nav Eval] [Eval Courses | Step 12/20] (60.0%) |  1.95s/step | Elapsed: 23s | ETA: 16s | SR%: 100.0000 | SPL: 0.9700 | WPs: 12 | Haz%: 0.0000
+[2026-11-26 19:46:56] [Nav Eval] [Eval Courses | Step 13/20] (65.0%) |  1.92s/step | Elapsed: 25s | ETA: 13s | SR%: 100.0000 | SPL: 0.9723 | WPs: 13 | Haz%: 0.0000
+[2026-11-26 19:47:00] [Nav Eval] [Eval Courses | Step 14/20] (70.0%) |  2.01s/step | Elapsed: 28s | ETA: 12s | SR%: 100.0000 | SPL: 0.9715 | WPs: 14 | Haz%: 0.0000
+[2026-11-26 19:47:03] [Nav Eval] [Eval Courses | Step 15/20] (75.0%) |  2.09s/step | Elapsed: 31s | ETA: 10s | SR%: 100.0000 | SPL: 0.9734 | WPs: 15 | Haz%: 0.0000
+[2026-11-26 19:47:04] [Nav Eval] [Eval Courses | Step 16/20] (80.0%) |  2.06s/step | Elapsed: 33s | ETA: 08s | SR%: 100.0000 | SPL: 0.9751 | WPs: 16 | Haz%: 0.0000
+[2026-11-26 19:47:05] [Nav Eval] [Eval Courses | Step 17/20] (85.0%) |  1.97s/step | Elapsed: 34s | ETA: 06s | SR%: 100.0000 | SPL: 0.9765 | WPs: 17 | Haz%: 0.0000
+[2026-11-26 19:47:07] [Nav Eval] [Eval Courses | Step 18/20] (90.0%) |  1.98s/step | Elapsed: 36s | ETA: 04s | SR%: 100.0000 | SPL: 0.9757 | WPs: 18 | Haz%: 0.0000
+[2026-11-26 19:47:10] [Nav Eval] [Eval Courses | Step 19/20] (95.0%) |  2.05s/step | Elapsed: 39s | ETA: 02s | SR%: 100.0000 | SPL: 0.9626 | WPs: 19 | Haz%: 0.0000
+[2026-11-26 19:47:13] [Nav Eval] [Eval Courses | Step 20/20] (100.0%) |  2.08s/step | Elapsed: 42s | ETA: 00s | SR%: 100.0000 | SPL: 0.9645 | WPs: 20 | Haz%: 0.0000
+[2026-11-26 19:48:52] [Nav Eval] [Eval Courses | Step 14/20] (70.0%) | 116.30s/step | Elapsed: 27m08s | ETA: 11m38s | SR%: 0.0000 | SPL: 0.0000 | WPs: 15 | Haz%: 64.2857
+[2026-11-26 19:52:22] [Nav Eval] [Eval Courses | Step 15/20] (75.0%) | 122.53s/step | Elapsed: 30m38s | ETA: 10m13s | SR%: 0.0000 | SPL: 0.0000 | WPs: 15 | Haz%: 66.6667
+[2026-11-26 19:52:28] [Nav Eval] [Eval Courses | Step 16/20] (80.0%) | 115.25s/step | Elapsed: 30m44s | ETA: 07m41s | SR%: 0.0000 | SPL: 0.0000 | WPs: 15 | Haz%: 68.7500
+[2026-11-26 19:55:58] [Nav Eval] [Eval Courses | Step 17/20] (85.0%) | 120.87s/step | Elapsed: 34m15s | ETA: 06m03s | SR%: 0.0000 | SPL: 0.0000 | WPs: 15 | Haz%: 64.7059
+[2026-11-26 19:59:28] [Nav Eval] [Eval Courses | Step 18/20] (90.0%) | 125.82s/step | Elapsed: 37m45s | ETA: 04m12s | SR%: 0.0000 | SPL: 0.0000 | WPs: 16 | Haz%: 66.6667
+[2026-11-26 20:00:41] [Nav Eval] [Eval Courses | Step 19/20] (95.0%) | 123.02s/step | Elapsed: 38m57s | ETA: 02m03s | SR%: 5.2632 | SPL: 0.0298 | WPs: 21 | Haz%: 63.1579
+[2026-11-26 20:03:56] [Nav Eval] [Eval Courses | Step 20/20] (100.0%) | 126.62s/step | Elapsed: 42m12s | ETA: 00s | SR%: 5.0000 | SPL: 0.0283 | WPs: 24 | Haz%: 65.0000
+[2026-11-26 20:09:35] [Nav Eval] [Eval Courses | Step 01/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 100.0000 |  6.12s/step | Elapsed: 06s | ETA: 01m56s
+[2026-11-26 20:11:39] [Nav Eval] [Eval Courses | Step 01/20] ( 5.0%) | 12.07s/step | Elapsed: 12s | ETA: 03m49s | SR%: 100.0000 | SPL: 0.2339 | WPs: 1 | Haz%: 0.0000
+[2026-11-26 20:12:43] [Nav Eval] [Eval Courses | Step 02/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 50.0000 | 96.86s/step | Elapsed: 03m14s | ETA: 29m03s
+[2026-11-26 20:12:52] [Nav Eval] [Eval Courses | Step 03/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 66.6667 | 67.38s/step | Elapsed: 03m22s | ETA: 19m06s
+[2026-11-26 20:12:52] [Nav Eval] [Eval Courses | Step 02/20] (10.0%) | 42.56s/step | Elapsed: 01m25s | ETA: 12m46s | SR%: 50.0000 | SPL: 0.1169 | WPs: 1 | Haz%: 50.0000
+[2026-11-26 20:14:06] [Nav Eval] [Eval Courses | Step 03/20] (15.0%) | 52.90s/step | Elapsed: 02m39s | ETA: 14m59s | SR%: 33.3333 | SPL: 0.0780 | WPs: 1 | Haz%: 66.6667
+[2026-11-26 20:15:22] [Nav Eval] [Eval Courses | Step 04/20] (20.0%) | 58.86s/step | Elapsed: 03m55s | ETA: 15m42s | SR%: 25.0000 | SPL: 0.0585 | WPs: 1 | Haz%: 75.0000
+[2026-11-26 20:15:24] [Nav Eval] [Eval Courses | Step 05/20] (25.0%) | 47.39s/step | Elapsed: 03m57s | ETA: 11m51s | SR%: 40.0000 | SPL: 0.2468 | WPs: 2 | Haz%: 60.0000
+[2026-11-26 20:15:25] [Nav Eval] [Eval Courses | Step 06/20] (30.0%) | 39.62s/step | Elapsed: 03m58s | ETA: 09m15s | SR%: 33.3333 | SPL: 0.2056 | WPs: 2 | Haz%: 66.6667
+[2026-11-26 20:15:54] [Nav Eval] [Eval Courses | Step 04/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 50.0000 | 96.17s/step | Elapsed: 06m25s | ETA: 25m39s
+[2026-11-26 20:16:39] [Nav Eval] [Eval Courses | Step 07/20] (35.0%) | 44.64s/step | Elapsed: 05m12s | ETA: 09m40s | SR%: 28.5714 | SPL: 0.1763 | WPs: 2 | Haz%: 71.4286
+[2026-11-26 20:16:47] [Nav Eval] [Eval Courses | Step 08/20] (40.0%) | 40.06s/step | Elapsed: 05m20s | ETA: 08m01s | SR%: 37.5000 | SPL: 0.1816 | WPs: 3 | Haz%: 62.5000
+[2026-11-26 20:18:05] [Nav Eval] [Eval Courses | Step 09/20] (45.0%) | 44.21s/step | Elapsed: 06m38s | ETA: 08m06s | SR%: 33.3333 | SPL: 0.1614 | WPs: 3 | Haz%: 55.5556
+[2026-11-26 20:18:05] [Nav Eval] [Eval Courses | Step 10/20] (50.0%) | 39.84s/step | Elapsed: 06m38s | ETA: 06m38s | SR%: 40.0000 | SPL: 0.2453 | WPs: 4 | Haz%: 50.0000
+[2026-11-26 20:18:06] [Nav Eval] [Eval Courses | Step 11/20] (55.0%) | 36.24s/step | Elapsed: 06m39s | ETA: 05m26s | SR%: 45.4545 | SPL: 0.3139 | WPs: 5 | Haz%: 45.4545
+[2026-11-26 20:18:07] [Nav Eval] [Eval Courses | Step 12/20] (60.0%) | 33.34s/step | Elapsed: 06m40s | ETA: 04m27s | SR%: 50.0000 | SPL: 0.3711 | WPs: 6 | Haz%: 41.6667
+[2026-11-26 20:18:09] [Nav Eval] [Eval Courses | Step 13/20] (65.0%) | 30.91s/step | Elapsed: 06m42s | ETA: 03m36s | SR%: 53.8462 | SPL: 0.4195 | WPs: 7 | Haz%: 38.4615
+[2026-11-26 20:18:57] [Nav Eval] [Eval Courses | Step 05/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 60.0000 | 113.44s/step | Elapsed: 09m27s | ETA: 28m22s
+[2026-11-26 20:19:18] [Nav Eval] [Eval Courses | Step 14/20] (70.0%) | 33.62s/step | Elapsed: 07m51s | ETA: 03m22s | SR%: 50.0000 | SPL: 0.3895 | WPs: 7 | Haz%: 42.8571
+[2026-11-26 20:19:26] [Nav Eval] [Eval Courses | Step 15/20] (75.0%) | 31.93s/step | Elapsed: 07m59s | ETA: 02m40s | SR%: 53.3333 | SPL: 0.3941 | WPs: 8 | Haz%: 40.0000
+[2026-11-26 20:20:39] [Nav Eval] [Eval Courses | Step 16/20] (80.0%) | 34.49s/step | Elapsed: 09m12s | ETA: 02m18s | SR%: 50.0000 | SPL: 0.3695 | WPs: 8 | Haz%: 43.7500
+[2026-11-26 20:20:39] [Nav Eval] [Eval Courses | Step 17/20] (85.0%) | 32.48s/step | Elapsed: 09m12s | ETA: 01m37s | SR%: 52.9412 | SPL: 0.4066 | WPs: 9 | Haz%: 41.1765
+[2026-11-26 20:21:52] [Nav Eval] [Eval Courses | Step 06/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 50.0000 | 123.78s/step | Elapsed: 12m23s | ETA: 28m53s
+[2026-11-26 20:21:54] [Nav Eval] [Eval Courses | Step 18/20] (90.0%) | 34.83s/step | Elapsed: 10m27s | ETA: 01m10s | SR%: 50.0000 | SPL: 0.3840 | WPs: 9 | Haz%: 44.4444
+[2026-11-26 20:23:10] [Nav Eval] [Eval Courses | Step 19/20] (95.0%) | 37.02s/step | Elapsed: 11m43s | ETA: 37s | SR%: 47.3684 | SPL: 0.3638 | WPs: 9 | Haz%: 47.3684
+[2026-11-26 20:23:13] [Nav Eval] [Eval Courses | Step 20/20] (100.0%) | 35.31s/step | Elapsed: 11m46s | ETA: 00s | SR%: 50.0000 | SPL: 0.3870 | WPs: 10 | Haz%: 45.0000
+[2026-11-26 20:24:48] [Nav Eval] [Eval Courses | Step 07/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 42.8571 | 131.19s/step | Elapsed: 15m18s | ETA: 28m25s
+[2026-11-26 20:24:55] [Nav Eval] [Eval Courses | Step 01/20] ( 5.0%) | 74.23s/step | Elapsed: 01m14s | ETA: 23m30s | SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 100.0000
+[2026-11-26 20:24:57] [Nav Eval] [Eval Courses | Step 02/20] (10.0%) | 38.01s/step | Elapsed: 01m16s | ETA: 11m24s | SR%: 50.0000 | SPL: 0.5000 | WPs: 1 | Haz%: 50.0000
+[2026-11-26 20:26:03] [Nav Eval] [Eval Courses | Step 03/20] (15.0%) | 47.45s/step | Elapsed: 02m22s | ETA: 13m27s | SR%: 33.3333 | SPL: 0.3333 | WPs: 1 | Haz%: 66.6667
+[2026-11-26 20:26:05] [Nav Eval] [Eval Courses | Step 04/20] (20.0%) | 36.09s/step | Elapsed: 02m24s | ETA: 09m37s | SR%: 50.0000 | SPL: 0.5000 | WPs: 2 | Haz%: 50.0000
+[2026-11-26 20:26:06] [Nav Eval] [Eval Courses | Step 05/20] (25.0%) | 29.01s/step | Elapsed: 02m25s | ETA: 07m15s | SR%: 60.0000 | SPL: 0.6000 | WPs: 3 | Haz%: 40.0000
+[2026-11-26 20:26:06] [Nav Eval] [Eval Courses | Step 06/20] (30.0%) | 24.28s/step | Elapsed: 02m26s | ETA: 05m40s | SR%: 50.0000 | SPL: 0.5000 | WPs: 3 | Haz%: 50.0000
+[2026-11-26 20:26:08] [Nav Eval] [Eval Courses | Step 07/20] (35.0%) | 21.04s/step | Elapsed: 02m27s | ETA: 04m34s | SR%: 57.1429 | SPL: 0.5714 | WPs: 4 | Haz%: 42.8571
+[2026-11-26 20:26:09] [Nav Eval] [Eval Courses | Step 08/20] (40.0%) | 18.54s/step | Elapsed: 02m28s | ETA: 03m42s | SR%: 62.5000 | SPL: 0.6250 | WPs: 5 | Haz%: 37.5000
+[2026-11-26 20:26:10] [Nav Eval] [Eval Courses | Step 09/20] (45.0%) | 16.60s/step | Elapsed: 02m29s | ETA: 03m03s | SR%: 66.6667 | SPL: 0.6667 | WPs: 6 | Haz%: 33.3333
+[2026-11-26 20:26:11] [Nav Eval] [Eval Courses | Step 10/20] (50.0%) | 15.00s/step | Elapsed: 02m30s | ETA: 02m30s | SR%: 70.0000 | SPL: 0.7000 | WPs: 7 | Haz%: 30.0000
+[2026-11-26 20:26:11] [Nav Eval] [Eval Courses | Step 11/20] (55.0%) | 13.67s/step | Elapsed: 02m30s | ETA: 02m03s | SR%: 72.7273 | SPL: 0.7273 | WPs: 8 | Haz%: 27.2727
+[2026-11-26 20:26:12] [Nav Eval] [Eval Courses | Step 12/20] (60.0%) | 12.64s/step | Elapsed: 02m32s | ETA: 01m41s | SR%: 75.0000 | SPL: 0.7500 | WPs: 9 | Haz%: 25.0000
+[2026-11-26 20:26:14] [Nav Eval] [Eval Courses | Step 13/20] (65.0%) | 11.78s/step | Elapsed: 02m33s | ETA: 01m22s | SR%: 76.9231 | SPL: 0.7692 | WPs: 10 | Haz%: 23.0769
+[2026-11-26 20:26:16] [Nav Eval] [Eval Courses | Step 14/20] (70.0%) | 11.09s/step | Elapsed: 02m35s | ETA: 01m07s | SR%: 78.5714 | SPL: 0.7857 | WPs: 11 | Haz%: 21.4286
+[2026-11-26 20:26:18] [Nav Eval] [Eval Courses | Step 15/20] (75.0%) | 10.49s/step | Elapsed: 02m37s | ETA: 52s | SR%: 80.0000 | SPL: 0.8000 | WPs: 12 | Haz%: 20.0000
+[2026-11-26 20:26:19] [Nav Eval] [Eval Courses | Step 16/20] (80.0%) |  9.89s/step | Elapsed: 02m38s | ETA: 40s | SR%: 81.2500 | SPL: 0.8125 | WPs: 13 | Haz%: 18.7500
+[2026-11-26 20:26:19] [Nav Eval] [Eval Courses | Step 17/20] (85.0%) |  9.33s/step | Elapsed: 02m39s | ETA: 28s | SR%: 82.3529 | SPL: 0.8235 | WPs: 14 | Haz%: 17.6471
+[2026-11-26 20:27:26] [Nav Eval] [Eval Courses | Step 18/20] (90.0%) | 12.54s/step | Elapsed: 03m46s | ETA: 25s | SR%: 77.7778 | SPL: 0.7778 | WPs: 14 | Haz%: 22.2222
+[2026-11-26 20:27:28] [Nav Eval] [Eval Courses | Step 19/20] (95.0%) | 11.98s/step | Elapsed: 03m48s | ETA: 12s | SR%: 78.9474 | SPL: 0.7895 | WPs: 15 | Haz%: 21.0526
+[2026-11-26 20:27:30] [Nav Eval] [Eval Courses | Step 20/20] (100.0%) | 11.46s/step | Elapsed: 03m49s | ETA: 00s | SR%: 80.0000 | SPL: 0.8000 | WPs: 16 | Haz%: 20.0000
+[2026-11-26 20:27:42] [Nav Eval] [Eval Courses | Step 08/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 50.0000 | 136.59s/step | Elapsed: 18m13s | ETA: 27m19s
+[2026-11-26 20:28:02] [Nav Eval] [Eval Courses | Step 01/20] ( 5.0%) |  5.24s/step | Elapsed: 05s | ETA: 01m40s | SR%: 100.0000 | SPL: 0.7009 | WPs: 1 | Haz%: 0.0000
+[2026-11-26 20:28:05] [Nav Eval] [Eval Courses | Step 02/20] (10.0%) |  4.17s/step | Elapsed: 08s | ETA: 01m15s | SR%: 100.0000 | SPL: 0.7166 | WPs: 2 | Haz%: 0.0000
+[2026-11-26 20:29:24] [Nav Eval] [Eval Courses | Step 03/20] (15.0%) | 29.27s/step | Elapsed: 01m28s | ETA: 08m18s | SR%: 66.6667 | SPL: 0.4777 | WPs: 2 | Haz%: 33.3333
+[2026-11-26 20:29:27] [Nav Eval] [Eval Courses | Step 04/20] (20.0%) | 22.55s/step | Elapsed: 01m30s | ETA: 06m01s | SR%: 75.0000 | SPL: 0.5780 | WPs: 3 | Haz%: 25.0000
+[2026-11-26 20:30:42] [Nav Eval] [Eval Courses | Step 05/20] (25.0%) | 33.14s/step | Elapsed: 02m46s | ETA: 08m17s | SR%: 60.0000 | SPL: 0.4624 | WPs: 3 | Haz%: 40.0000
+[2026-11-26 20:30:44] [Nav Eval] [Eval Courses | Step 06/20] (30.0%) | 27.88s/step | Elapsed: 02m47s | ETA: 06m30s | SR%: 66.6667 | SPL: 0.5520 | WPs: 4 | Haz%: 33.3333
+[2026-11-26 20:30:45] [Nav Eval] [Eval Courses | Step 07/20] (35.0%) | 24.06s/step | Elapsed: 02m48s | ETA: 05m13s | SR%: 71.4286 | SPL: 0.6160 | WPs: 5 | Haz%: 28.5714
+[2026-11-26 20:30:47] [Nav Eval] [Eval Courses | Step 08/20] (40.0%) | 21.29s/step | Elapsed: 02m50s | ETA: 04m15s | SR%: 75.0000 | SPL: 0.6640 | WPs: 6 | Haz%: 25.0000
+[2026-11-26 20:30:50] [Nav Eval] [Eval Courses | Step 09/20] (45.0%) | 19.27s/step | Elapsed: 02m53s | ETA: 03m32s | SR%: 77.7778 | SPL: 0.6855 | WPs: 7 | Haz%: 22.2222
+[2026-11-26 20:30:51] [Nav Eval] [Eval Courses | Step 10/20] (50.0%) | 17.49s/step | Elapsed: 02m55s | ETA: 02m55s | SR%: 80.0000 | SPL: 0.7170 | WPs: 8 | Haz%: 20.0000
+[2026-11-26 20:30:52] [Nav Eval] [Eval Courses | Step 11/20] (55.0%) | 15.94s/step | Elapsed: 02m55s | ETA: 02m23s | SR%: 81.8182 | SPL: 0.7427 | WPs: 9 | Haz%: 18.1818
+[2026-11-26 20:30:53] [Nav Eval] [Eval Courses | Step 12/20] (60.0%) | 14.75s/step | Elapsed: 02m57s | ETA: 01m58s | SR%: 83.3333 | SPL: 0.7641 | WPs: 10 | Haz%: 16.6667
+[2026-11-26 20:30:54] [Nav Eval] [Eval Courses | Step 13/20] (65.0%) | 13.66s/step | Elapsed: 02m58s | ETA: 01m36s | SR%: 84.6154 | SPL: 0.7823 | WPs: 11 | Haz%: 15.3846
+[2026-11-26 20:30:55] [Nav Eval] [Eval Courses | Step 14/20] (70.0%) | 12.77s/step | Elapsed: 02m59s | ETA: 01m17s | SR%: 85.7143 | SPL: 0.7978 | WPs: 12 | Haz%: 14.2857
+[2026-11-26 20:30:56] [Nav Eval] [Eval Courses | Step 09/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 55.5556 | 142.91s/step | Elapsed: 21m26s | ETA: 26m12s
+[2026-11-26 20:30:59] [Nav Eval] [Eval Courses | Step 15/20] (75.0%) | 12.14s/step | Elapsed: 03m02s | ETA: 01m01s | SR%: 86.6667 | SPL: 0.7868 | WPs: 13 | Haz%: 13.3333
+[2026-11-26 20:31:01] [Nav Eval] [Eval Courses | Step 16/20] (80.0%) | 11.51s/step | Elapsed: 03m04s | ETA: 46s | SR%: 87.5000 | SPL: 0.8002 | WPs: 14 | Haz%: 12.5000
+[2026-11-26 20:31:02] [Nav Eval] [Eval Courses | Step 17/20] (85.0%) | 10.92s/step | Elapsed: 03m06s | ETA: 33s | SR%: 88.2353 | SPL: 0.8119 | WPs: 15 | Haz%: 11.7647
+[2026-11-26 20:31:03] [Nav Eval] [Eval Courses | Step 18/20] (90.0%) | 10.38s/step | Elapsed: 03m07s | ETA: 21s | SR%: 88.8889 | SPL: 0.8224 | WPs: 16 | Haz%: 11.1111
+[2026-11-26 20:31:06] [Nav Eval] [Eval Courses | Step 19/20] (95.0%) |  9.96s/step | Elapsed: 03m09s | ETA: 10s | SR%: 89.4737 | SPL: 0.8317 | WPs: 17 | Haz%: 10.5263
+[2026-11-26 20:32:21] [Nav Eval] [Eval Courses | Step 20/20] (100.0%) | 13.23s/step | Elapsed: 04m25s | ETA: 00s | SR%: 85.0000 | SPL: 0.7901 | WPs: 17 | Haz%: 15.0000
+[2026-11-26 20:32:52] [Nav Eval] [Eval Courses | Step 01/20] ( 5.0%) |  2.90s/step | Elapsed: 03s | ETA: 55s | SR%: 100.0000 | SPL: 1.0000 | WPs: 1 | Haz%: 0.0000
+[2026-11-26 20:32:54] [Nav Eval] [Eval Courses | Step 02/20] (10.0%) |  2.62s/step | Elapsed: 05s | ETA: 47s | SR%: 100.0000 | SPL: 0.8661 | WPs: 2 | Haz%: 0.0000
+[2026-11-26 20:33:53] [Nav Eval] [Eval Courses | Step 10/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 50.0000 | 146.37s/step | Elapsed: 24m24s | ETA: 24m24s
+[2026-11-26 20:34:13] [Nav Eval] [Eval Courses | Step 03/20] (15.0%) | 28.06s/step | Elapsed: 01m24s | ETA: 07m57s | SR%: 66.6667 | SPL: 0.5774 | WPs: 2 | Haz%: 33.3333
+[2026-11-26 20:34:15] [Nav Eval] [Eval Courses | Step 04/20] (20.0%) | 21.47s/step | Elapsed: 01m26s | ETA: 05m44s | SR%: 75.0000 | SPL: 0.6831 | WPs: 3 | Haz%: 25.0000
+[2026-11-26 20:34:15] [Nav Eval] [Eval Courses | Step 05/20] (25.0%) | 17.27s/step | Elapsed: 01m26s | ETA: 04m19s | SR%: 80.0000 | SPL: 0.7464 | WPs: 4 | Haz%: 20.0000
+[2026-11-26 20:34:17] [Nav Eval] [Eval Courses | Step 06/20] (30.0%) | 14.69s/step | Elapsed: 01m28s | ETA: 03m26s | SR%: 83.3333 | SPL: 0.7887 | WPs: 5 | Haz%: 16.6667
+[2026-11-26 20:34:18] [Nav Eval] [Eval Courses | Step 07/20] (35.0%) | 12.80s/step | Elapsed: 01m30s | ETA: 02m46s | SR%: 85.7143 | SPL: 0.8189 | WPs: 6 | Haz%: 14.2857
+[2026-11-26 20:35:29] [Nav Eval] [Eval Courses | Step 08/20] (40.0%) | 19.98s/step | Elapsed: 02m40s | ETA: 04m00s | SR%: 75.0000 | SPL: 0.7165 | WPs: 6 | Haz%: 12.5000
+[2026-11-26 20:35:31] [Nav Eval] [Eval Courses | Step 09/20] (45.0%) | 18.03s/step | Elapsed: 02m42s | ETA: 03m18s | SR%: 77.7778 | SPL: 0.7395 | WPs: 7 | Haz%: 11.1111
+[2026-11-26 20:35:33] [Nav Eval] [Eval Courses | Step 10/20] (50.0%) | 16.40s/step | Elapsed: 02m44s | ETA: 02m44s | SR%: 80.0000 | SPL: 0.7656 | WPs: 8 | Haz%: 10.0000
+[2026-11-26 20:35:33] [Nav Eval] [Eval Courses | Step 11/20] (55.0%) | 14.95s/step | Elapsed: 02m44s | ETA: 02m15s | SR%: 81.8182 | SPL: 0.7869 | WPs: 9 | Haz%: 9.0909
+[2026-11-26 20:35:35] [Nav Eval] [Eval Courses | Step 12/20] (60.0%) | 13.87s/step | Elapsed: 02m46s | ETA: 01m51s | SR%: 83.3333 | SPL: 0.8046 | WPs: 10 | Haz%: 8.3333
+[2026-11-26 20:35:37] [Nav Eval] [Eval Courses | Step 13/20] (65.0%) | 12.92s/step | Elapsed: 02m48s | ETA: 01m30s | SR%: 84.6154 | SPL: 0.8197 | WPs: 11 | Haz%: 7.6923
+[2026-11-26 20:35:38] [Nav Eval] [Eval Courses | Step 14/20] (70.0%) | 12.10s/step | Elapsed: 02m49s | ETA: 01m13s | SR%: 85.7143 | SPL: 0.8326 | WPs: 12 | Haz%: 7.1429
+[2026-11-26 20:36:52] [Nav Eval] [Eval Courses | Step 11/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 45.4545 | 149.35s/step | Elapsed: 27m23s | ETA: 22m24s
+[2026-11-26 20:36:54] [Nav Eval] [Eval Courses | Step 15/20] (75.0%) | 16.33s/step | Elapsed: 04m05s | ETA: 01m22s | SR%: 80.0000 | SPL: 0.7770 | WPs: 12 | Haz%: 6.6667
+[2026-11-26 20:36:55] [Nav Eval] [Eval Courses | Step 16/20] (80.0%) | 15.42s/step | Elapsed: 04m07s | ETA: 01m02s | SR%: 81.2500 | SPL: 0.7910 | WPs: 13 | Haz%: 6.2500
+[2026-11-26 20:36:56] [Nav Eval] [Eval Courses | Step 12/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 50.0000 | 137.26s/step | Elapsed: 27m27s | ETA: 18m18s
+[2026-11-26 20:36:57] [Nav Eval] [Eval Courses | Step 17/20] (85.0%) | 14.59s/step | Elapsed: 04m08s | ETA: 44s | SR%: 82.3529 | SPL: 0.8033 | WPs: 14 | Haz%: 5.8824
+[2026-11-26 20:36:58] [Nav Eval] [Eval Courses | Step 18/20] (90.0%) | 13.85s/step | Elapsed: 04m09s | ETA: 28s | SR%: 83.3333 | SPL: 0.8142 | WPs: 15 | Haz%: 5.5556
+[2026-11-26 20:37:00] [Nav Eval] [Eval Courses | Step 19/20] (95.0%) | 13.23s/step | Elapsed: 04m11s | ETA: 13s | SR%: 84.2105 | SPL: 0.8240 | WPs: 16 | Haz%: 5.2632
+[2026-11-26 20:37:02] [Nav Eval] [Eval Courses | Step 20/20] (100.0%) | 12.66s/step | Elapsed: 04m13s | ETA: 00s | SR%: 85.0000 | SPL: 0.8328 | WPs: 17 | Haz%: 5.0000
+[2026-11-26 20:37:40] [Nav Eval] [Eval Courses | Step 01/20] ( 5.0%) |  5.60s/step | Elapsed: 06s | ETA: 01m46s | SR%: 100.0000 | SPL: 1.0000 | WPs: 1 | Haz%: 0.0000
+[2026-11-26 20:38:55] [Nav Eval] [Eval Courses | Step 02/20] (10.0%) | 40.09s/step | Elapsed: 01m20s | ETA: 12m02s | SR%: 50.0000 | SPL: 0.5000 | WPs: 1 | Haz%: 50.0000
+[2026-11-26 20:39:02] [Nav Eval] [Eval Courses | Step 03/20] (15.0%) | 29.01s/step | Elapsed: 01m27s | ETA: 08m13s | SR%: 66.6667 | SPL: 0.4547 | WPs: 2 | Haz%: 33.3333
+[2026-11-26 20:39:56] [Nav Eval] [Eval Courses | Step 13/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 46.1538 | 140.51s/step | Elapsed: 30m27s | ETA: 16m24s
+[2026-11-26 20:40:30] [Nav Eval] [Eval Courses | Step 04/20] (20.0%) | 43.70s/step | Elapsed: 02m55s | ETA: 11m39s | SR%: 50.0000 | SPL: 0.3410 | WPs: 2 | Haz%: 50.0000
+[2026-11-26 20:40:31] [Nav Eval] [Eval Courses | Step 05/20] (25.0%) | 35.26s/step | Elapsed: 02m56s | ETA: 08m49s | SR%: 60.0000 | SPL: 0.4087 | WPs: 3 | Haz%: 40.0000
+[2026-11-26 20:41:33] [Nav Eval] [Eval Courses | Step 06/20] (30.0%) | 39.62s/step | Elapsed: 03m58s | ETA: 09m15s | SR%: 50.0000 | SPL: 0.3406 | WPs: 3 | Haz%: 50.0000
+[2026-11-26 20:41:38] [Nav Eval] [Eval Courses | Step 07/20] (35.0%) | 34.69s/step | Elapsed: 04m03s | ETA: 07m31s | SR%: 57.1429 | SPL: 0.3436 | WPs: 4 | Haz%: 42.8571
+[2026-11-26 20:41:43] [Nav Eval] [Eval Courses | Step 08/20] (40.0%) | 31.03s/step | Elapsed: 04m08s | ETA: 06m12s | SR%: 62.5000 | SPL: 0.3423 | WPs: 5 | Haz%: 37.5000
+[2026-11-26 20:41:49] [Nav Eval] [Eval Courses | Step 09/20] (45.0%) | 28.26s/step | Elapsed: 04m14s | ETA: 05m11s | SR%: 66.6667 | SPL: 0.4103 | WPs: 6 | Haz%: 33.3333
+[2026-11-26 20:41:51] [Nav Eval] [Eval Courses | Step 10/20] (50.0%) | 25.59s/step | Elapsed: 04m16s | ETA: 04m16s | SR%: 70.0000 | SPL: 0.4692 | WPs: 7 | Haz%: 30.0000
+[2026-11-26 20:41:51] [Nav Eval] [Eval Courses | Step 11/20] (55.0%) | 23.29s/step | Elapsed: 04m16s | ETA: 03m30s | SR%: 72.7273 | SPL: 0.5175 | WPs: 8 | Haz%: 27.2727
+[2026-11-26 20:41:52] [Nav Eval] [Eval Courses | Step 12/20] (60.0%) | 21.41s/step | Elapsed: 04m17s | ETA: 02m51s | SR%: 75.0000 | SPL: 0.5310 | WPs: 9 | Haz%: 25.0000
+[2026-11-26 20:41:52] [Nav Eval] [Eval Courses | Step 13/20] (65.0%) | 19.81s/step | Elapsed: 04m18s | ETA: 02m19s | SR%: 76.9231 | SPL: 0.5671 | WPs: 10 | Haz%: 23.0769
+[2026-11-26 20:41:53] [Nav Eval] [Eval Courses | Step 14/20] (70.0%) | 18.47s/step | Elapsed: 04m19s | ETA: 01m51s | SR%: 78.5714 | SPL: 0.5980 | WPs: 11 | Haz%: 21.4286
+[2026-11-26 20:41:58] [Nav Eval] [Eval Courses | Step 15/20] (75.0%) | 17.58s/step | Elapsed: 04m24s | ETA: 01m28s | SR%: 80.0000 | SPL: 0.5878 | WPs: 12 | Haz%: 20.0000
+[2026-11-26 20:42:01] [Nav Eval] [Eval Courses | Step 16/20] (80.0%) | 16.62s/step | Elapsed: 04m26s | ETA: 01m06s | SR%: 81.2500 | SPL: 0.6028 | WPs: 13 | Haz%: 18.7500
+[2026-11-26 20:42:01] [Nav Eval] [Eval Courses | Step 17/20] (85.0%) | 15.66s/step | Elapsed: 04m26s | ETA: 47s | SR%: 82.3529 | SPL: 0.6262 | WPs: 14 | Haz%: 17.6471
+[2026-11-26 20:42:50] [Nav Eval] [Eval Courses | Step 14/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 42.8571 | 142.89s/step | Elapsed: 33m21s | ETA: 14m17s
+[2026-11-26 20:43:17] [Nav Eval] [Eval Courses | Step 18/20] (90.0%) | 19.02s/step | Elapsed: 05m42s | ETA: 38s | SR%: 77.7778 | SPL: 0.5914 | WPs: 14 | Haz%: 16.6667
+[2026-11-26 20:43:24] [Nav Eval] [Eval Courses | Step 19/20] (95.0%) | 18.39s/step | Elapsed: 05m49s | ETA: 18s | SR%: 78.9474 | SPL: 0.5878 | WPs: 15 | Haz%: 15.7895
+[2026-11-26 20:43:31] [Nav Eval] [Eval Courses | Step 20/20] (100.0%) | 17.79s/step | Elapsed: 05m56s | ETA: 00s | SR%: 80.0000 | SPL: 0.5838 | WPs: 16 | Haz%: 15.0000
+[2026-11-26 20:45:57] [Nav Eval] [Eval Courses | Step 01/20] ( 5.0%) | 108.06s/step | Elapsed: 01m48s | ETA: 34m13s | SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 0.0000
+[2026-11-26 20:46:01] [Nav Eval] [Eval Courses | Step 02/20] (10.0%) | 56.23s/step | Elapsed: 01m52s | ETA: 16m52s | SR%: 50.0000 | SPL: 0.5000 | WPs: 1 | Haz%: 0.0000
+[2026-11-26 20:46:04] [Nav Eval] [Eval Courses | Step 03/20] (15.0%) | 38.63s/step | Elapsed: 01m56s | ETA: 10m57s | SR%: 66.6667 | SPL: 0.6667 | WPs: 2 | Haz%: 0.0000
+[2026-11-26 20:46:07] [Nav Eval] [Eval Courses | Step 04/20] (20.0%) | 29.64s/step | Elapsed: 01m59s | ETA: 07m54s | SR%: 75.0000 | SPL: 0.7500 | WPs: 3 | Haz%: 0.0000
+[2026-11-26 20:46:09] [Nav Eval] [Eval Courses | Step 05/20] (25.0%) | 24.05s/step | Elapsed: 02m00s | ETA: 06m01s | SR%: 80.0000 | SPL: 0.8000 | WPs: 4 | Haz%: 0.0000
+[2026-11-26 20:46:12] [Nav Eval] [Eval Courses | Step 06/20] (30.0%) | 20.53s/step | Elapsed: 02m03s | ETA: 04m47s | SR%: 83.3333 | SPL: 0.8333 | WPs: 5 | Haz%: 0.0000
+[2026-11-26 20:46:15] [Nav Eval] [Eval Courses | Step 07/20] (35.0%) | 18.04s/step | Elapsed: 02m06s | ETA: 03m55s | SR%: 85.7143 | SPL: 0.8571 | WPs: 6 | Haz%: 0.0000
+[2026-11-26 20:46:17] [Nav Eval] [Eval Courses | Step 08/20] (40.0%) | 16.05s/step | Elapsed: 02m08s | ETA: 03m13s | SR%: 87.5000 | SPL: 0.8750 | WPs: 7 | Haz%: 0.0000
+[2026-11-26 20:46:21] [Nav Eval] [Eval Courses | Step 09/20] (45.0%) | 14.67s/step | Elapsed: 02m12s | ETA: 02m41s | SR%: 88.8889 | SPL: 0.8837 | WPs: 8 | Haz%: 0.0000
+[2026-11-26 20:46:23] [Nav Eval] [Eval Courses | Step 10/20] (50.0%) | 13.49s/step | Elapsed: 02m15s | ETA: 02m15s | SR%: 90.0000 | SPL: 0.8954 | WPs: 9 | Haz%: 0.0000
+[2026-11-26 20:46:24] [Nav Eval] [Eval Courses | Step 11/20] (55.0%) | 12.32s/step | Elapsed: 02m16s | ETA: 01m51s | SR%: 90.9091 | SPL: 0.9049 | WPs: 10 | Haz%: 0.0000
+[2026-11-26 20:47:37] [Nav Eval] [Eval Courses | Step 15/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 40.0000 | 152.50s/step | Elapsed: 38m08s | ETA: 12m43s
+[2026-11-26 20:47:41] [Nav Eval] [Eval Courses | Step 16/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 43.7500 | 143.21s/step | Elapsed: 38m11s | ETA: 09m33s
+[2026-11-26 20:48:06] [Nav Eval] [Eval Courses | Step 12/20] (60.0%) | 19.75s/step | Elapsed: 03m57s | ETA: 02m38s | SR%: 83.3333 | SPL: 0.8295 | WPs: 10 | Haz%: 0.0000
+[2026-11-26 20:48:07] [Nav Eval] [Eval Courses | Step 13/20] (65.0%) | 18.31s/step | Elapsed: 03m58s | ETA: 02m08s | SR%: 84.6154 | SPL: 0.8426 | WPs: 11 | Haz%: 0.0000
+[2026-11-26 20:48:09] [Nav Eval] [Eval Courses | Step 14/20] (70.0%) | 17.15s/step | Elapsed: 04m00s | ETA: 01m43s | SR%: 85.7143 | SPL: 0.8538 | WPs: 12 | Haz%: 0.0000
+[2026-11-26 20:50:05] [Nav Eval] [Eval Courses | Step 15/20] (75.0%) | 23.77s/step | Elapsed: 05m57s | ETA: 01m59s | SR%: 80.0000 | SPL: 0.7969 | WPs: 12 | Haz%: 6.6667
+[2026-11-26 20:50:08] [Nav Eval] [Eval Courses | Step 16/20] (80.0%) | 22.49s/step | Elapsed: 06m00s | ETA: 01m30s | SR%: 81.2500 | SPL: 0.8096 | WPs: 13 | Haz%: 6.2500
+[2026-11-26 20:50:09] [Nav Eval] [Eval Courses | Step 17/20] (85.0%) | 21.20s/step | Elapsed: 06m00s | ETA: 01m04s | SR%: 82.3529 | SPL: 0.8208 | WPs: 14 | Haz%: 5.8824
+[2026-11-26 20:50:11] [Nav Eval] [Eval Courses | Step 18/20] (90.0%) | 20.15s/step | Elapsed: 06m03s | ETA: 40s | SR%: 83.3333 | SPL: 0.8308 | WPs: 15 | Haz%: 5.5556
+[2026-11-26 20:52:17] [Nav Eval] [Eval Courses | Step 19/20] (95.0%) | 25.72s/step | Elapsed: 08m09s | ETA: 26s | SR%: 78.9474 | SPL: 0.7870 | WPs: 15 | Haz%: 10.5263
+[2026-11-26 20:52:21] [Nav Eval] [Eval Courses | Step 20/20] (100.0%) | 24.61s/step | Elapsed: 08m12s | ETA: 00s | SR%: 80.0000 | SPL: 0.7977 | WPs: 16 | Haz%: 10.0000
+[2026-11-26 20:52:21] [Nav Eval] [Eval Courses | Step 17/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 41.1765 | 151.28s/step | Elapsed: 42m52s | ETA: 07m34s
+[2026-11-26 20:53:16] [Nav Eval] [Eval Courses | Step 01/20] ( 5.0%) | 11.67s/step | Elapsed: 12s | ETA: 03m42s | SR%: 100.0000 | SPL: 0.6000 | WPs: 1 | Haz%: 0.0000
+[2026-11-26 20:53:26] [Nav Eval] [Eval Courses | Step 02/20] (10.0%) | 10.86s/step | Elapsed: 22s | ETA: 03m15s | SR%: 100.0000 | SPL: 0.4378 | WPs: 2 | Haz%: 0.0000
+[2026-11-26 20:55:14] [Nav Eval] [Eval Courses | Step 03/20] (15.0%) | 43.21s/step | Elapsed: 02m10s | ETA: 12m15s | SR%: 66.6667 | SPL: 0.2919 | WPs: 2 | Haz%: 0.0000
+[2026-11-26 20:55:18] [Nav Eval] [Eval Courses | Step 04/20] (20.0%) | 33.48s/step | Elapsed: 02m14s | ETA: 08m56s | SR%: 75.0000 | SPL: 0.4689 | WPs: 3 | Haz%: 0.0000
+[2026-11-26 20:55:19] [Nav Eval] [Eval Courses | Step 05/20] (25.0%) | 27.00s/step | Elapsed: 02m15s | ETA: 06m45s | SR%: 80.0000 | SPL: 0.5751 | WPs: 4 | Haz%: 0.0000
+[2026-11-26 20:55:26] [Nav Eval] [Eval Courses | Step 06/20] (30.0%) | 23.70s/step | Elapsed: 02m22s | ETA: 05m32s | SR%: 83.3333 | SPL: 0.5719 | WPs: 5 | Haz%: 0.0000
+[2026-11-26 20:55:28] [Nav Eval] [Eval Courses | Step 07/20] (35.0%) | 20.61s/step | Elapsed: 02m24s | ETA: 04m28s | SR%: 85.7143 | SPL: 0.6330 | WPs: 6 | Haz%: 0.0000
+[2026-11-26 20:55:41] [Nav Eval] [Eval Courses | Step 08/20] (40.0%) | 19.56s/step | Elapsed: 02m37s | ETA: 03m55s | SR%: 87.5000 | SPL: 0.5854 | WPs: 7 | Haz%: 0.0000
+[2026-11-26 20:55:47] [Nav Eval] [Eval Courses | Step 09/20] (45.0%) | 18.05s/step | Elapsed: 02m42s | ETA: 03m19s | SR%: 88.8889 | SPL: 0.5913 | WPs: 8 | Haz%: 0.0000
+[2026-11-26 20:55:53] [Nav Eval] [Eval Courses | Step 10/20] (50.0%) | 16.84s/step | Elapsed: 02m48s | ETA: 02m48s | SR%: 90.0000 | SPL: 0.5797 | WPs: 9 | Haz%: 0.0000
+[2026-11-26 20:55:53] [Nav Eval] [Eval Courses | Step 11/20] (55.0%) | 15.37s/step | Elapsed: 02m49s | ETA: 02m18s | SR%: 90.9091 | SPL: 0.6179 | WPs: 10 | Haz%: 0.0000
+[2026-11-26 20:55:56] [Nav Eval] [Eval Courses | Step 12/20] (60.0%) | 14.33s/step | Elapsed: 02m52s | ETA: 01m55s | SR%: 91.6667 | SPL: 0.6498 | WPs: 11 | Haz%: 0.0000
+[2026-11-26 20:56:55] [Nav Eval] [Eval Courses | Step 18/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 44.4444 | 158.07s/step | Elapsed: 47m25s | ETA: 05m16s
+[2026-11-26 20:57:48] [Nav Eval] [Eval Courses | Step 13/20] (65.0%) | 21.86s/step | Elapsed: 04m44s | ETA: 02m33s | SR%: 84.6154 | SPL: 0.5998 | WPs: 11 | Haz%: 0.0000
+[2026-11-26 20:57:49] [Nav Eval] [Eval Courses | Step 19/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 47.3684 | 152.59s/step | Elapsed: 48m19s | ETA: 02m33s
+[2026-11-26 20:59:56] [Nav Eval] [Eval Courses | Step 14/20] (70.0%) | 29.43s/step | Elapsed: 06m52s | ETA: 02m57s | SR%: 78.5714 | SPL: 0.5570 | WPs: 11 | Haz%: 7.1429
+[2026-11-26 21:00:10] [Nav Eval] [Eval Courses | Step 15/20] (75.0%) | 28.36s/step | Elapsed: 07m05s | ETA: 02m22s | SR%: 80.0000 | SPL: 0.5413 | WPs: 12 | Haz%: 6.6667
+[2026-11-26 21:00:23] [Nav Eval] [Eval Courses | Step 16/20] (80.0%) | 27.45s/step | Elapsed: 07m19s | ETA: 01m50s | SR%: 81.2500 | SPL: 0.5179 | WPs: 13 | Haz%: 6.2500
+[2026-11-26 21:00:24] [Nav Eval] [Eval Courses | Step 17/20] (85.0%) | 25.87s/step | Elapsed: 07m20s | ETA: 01m18s | SR%: 82.3529 | SPL: 0.5462 | WPs: 14 | Haz%: 5.8824
+[2026-11-26 21:00:27] [Nav Eval] [Eval Courses | Step 18/20] (90.0%) | 24.59s/step | Elapsed: 07m23s | ETA: 49s | SR%: 83.3333 | SPL: 0.5714 | WPs: 15 | Haz%: 5.5556
+[2026-11-26 21:02:34] [Nav Eval] [Eval Courses | Step 19/20] (95.0%) | 30.01s/step | Elapsed: 09m30s | ETA: 30s | SR%: 78.9474 | SPL: 0.5414 | WPs: 15 | Haz%: 5.2632
+[2026-11-26 21:02:52] [Nav Eval] [Eval Courses | Step 20/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 50.0000 | 160.15s/step | Elapsed: 53m23s
+[2026-11-26 21:02:53] [Nav Eval] [Eval Courses | Step 20/20] (100.0%) | 29.44s/step | Elapsed: 09m49s | ETA: 00s | SR%: 80.0000 | SPL: 0.5224 | WPs: 16 | Haz%: 5.0000
+[2026-11-26 21:03:38] [Nav Eval] [Eval Courses | Step 01/20] ( 5.0%) |  5.98s/step | Elapsed: 06s | ETA: 01m54s | SR%: 100.0000 | SPL: 1.0000 | WPs: 1 | Haz%: 0.0000
+[2026-11-26 21:05:21] [Nav Eval] [Eval Courses | Step 02/20] (10.0%) | 54.61s/step | Elapsed: 01m49s | ETA: 16m23s | SR%: 50.0000 | SPL: 0.5000 | WPs: 1 | Haz%: 0.0000
+[2026-11-26 21:05:24] [Nav Eval] [Eval Courses | Step 03/20] (15.0%) | 37.34s/step | Elapsed: 01m52s | ETA: 10m35s | SR%: 66.6667 | SPL: 0.6667 | WPs: 2 | Haz%: 0.0000
+[2026-11-26 21:05:26] [Nav Eval] [Eval Courses | Step 04/20] (20.0%) | 28.55s/step | Elapsed: 01m54s | ETA: 07m37s | SR%: 75.0000 | SPL: 0.7500 | WPs: 3 | Haz%: 0.0000
+[2026-11-26 21:05:27] [Nav Eval] [Eval Courses | Step 05/20] (25.0%) | 23.04s/step | Elapsed: 01m55s | ETA: 05m46s | SR%: 80.0000 | SPL: 0.8000 | WPs: 4 | Haz%: 0.0000
+[2026-11-26 21:05:31] [Nav Eval] [Eval Courses | Step 06/20] (30.0%) | 19.76s/step | Elapsed: 01m59s | ETA: 04m37s | SR%: 83.3333 | SPL: 0.8333 | WPs: 5 | Haz%: 0.0000
+[2026-11-26 21:05:33] [Nav Eval] [Eval Courses | Step 07/20] (35.0%) | 17.21s/step | Elapsed: 02m00s | ETA: 03m44s | SR%: 85.7143 | SPL: 0.8571 | WPs: 6 | Haz%: 0.0000
+[2026-11-26 21:05:35] [Nav Eval] [Eval Courses | Step 08/20] (40.0%) | 15.30s/step | Elapsed: 02m02s | ETA: 03m04s | SR%: 87.5000 | SPL: 0.8750 | WPs: 7 | Haz%: 0.0000
+[2026-11-26 21:05:37] [Nav Eval] [Eval Courses | Step 09/20] (45.0%) | 13.88s/step | Elapsed: 02m05s | ETA: 02m33s | SR%: 88.8889 | SPL: 0.8889 | WPs: 8 | Haz%: 0.0000
+[2026-11-26 21:05:40] [Nav Eval] [Eval Courses | Step 10/20] (50.0%) | 12.78s/step | Elapsed: 02m08s | ETA: 02m08s | SR%: 90.0000 | SPL: 0.9000 | WPs: 9 | Haz%: 0.0000
+[2026-11-26 21:05:41] [Nav Eval] [Eval Courses | Step 11/20] (55.0%) | 11.66s/step | Elapsed: 02m08s | ETA: 01m45s | SR%: 90.9091 | SPL: 0.9091 | WPs: 10 | Haz%: 0.0000
+[2026-11-26 21:05:44] [Nav Eval] [Eval Courses | Step 12/20] (60.0%) | 10.98s/step | Elapsed: 02m12s | ETA: 01m28s | SR%: 91.6667 | SPL: 0.9167 | WPs: 11 | Haz%: 0.0000
+[2026-11-26 21:05:47] [Nav Eval] [Eval Courses | Step 13/20] (65.0%) | 10.34s/step | Elapsed: 02m14s | ETA: 01m12s | SR%: 92.3077 | SPL: 0.9231 | WPs: 12 | Haz%: 0.0000
+[2026-11-26 21:07:44] [Nav Eval] [Eval Courses | Step 14/20] (70.0%) | 17.99s/step | Elapsed: 04m12s | ETA: 01m48s | SR%: 85.7143 | SPL: 0.8571 | WPs: 12 | Haz%: 0.0000
+[2026-11-26 21:07:48] [Nav Eval] [Eval Courses | Step 15/20] (75.0%) | 17.03s/step | Elapsed: 04m15s | ETA: 01m25s | SR%: 86.6667 | SPL: 0.8667 | WPs: 13 | Haz%: 0.0000
+[2026-11-26 21:07:53] [Nav Eval] [Eval Courses | Step 16/20] (80.0%) | 16.29s/step | Elapsed: 04m21s | ETA: 01m05s | SR%: 87.5000 | SPL: 0.8438 | WPs: 14 | Haz%: 0.0000
+[2026-11-26 21:07:53] [Nav Eval] [Eval Courses | Step 17/20] (85.0%) | 15.36s/step | Elapsed: 04m21s | ETA: 46s | SR%: 88.2353 | SPL: 0.8529 | WPs: 15 | Haz%: 0.0000
+[2026-11-26 21:07:56] [Nav Eval] [Eval Courses | Step 18/20] (90.0%) | 14.64s/step | Elapsed: 04m23s | ETA: 29s | SR%: 88.8889 | SPL: 0.8611 | WPs: 16 | Haz%: 0.0000
+[2026-11-26 21:08:00] [Nav Eval] [Eval Courses | Step 19/20] (95.0%) | 14.07s/step | Elapsed: 04m27s | ETA: 14s | SR%: 89.4737 | SPL: 0.8650 | WPs: 17 | Haz%: 0.0000
+[2026-11-26 21:08:02] [Nav Eval] [Eval Courses | Step 20/20] (100.0%) | 13.51s/step | Elapsed: 04m30s | ETA: 00s | SR%: 90.0000 | SPL: 0.8718 | WPs: 18 | Haz%: 0.0000
+[2026-11-27 00:02:55] [Nav Eval] [Eval Courses | Step 01/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 0.0000 | 103.24s/step | Elapsed: 01m43s | ETA: 32m42s
+[2026-11-27 00:04:27] [Nav Eval] [Eval Courses | Step 02/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 0.0000 | 97.42s/step | Elapsed: 03m15s | ETA: 29m14s
+[2026-11-27 00:06:24] [Nav Eval] [Eval Courses | Step 03/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 0.0000 | 104.06s/step | Elapsed: 05m12s | ETA: 29m29s
+[2026-11-27 00:08:07] [Nav Eval] [Eval Courses | Step 04/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 0.0000 | 103.74s/step | Elapsed: 06m55s | ETA: 27m40s
+[2026-11-27 00:09:54] [Nav Eval] [Eval Courses | Step 05/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 0.0000 | 104.37s/step | Elapsed: 08m42s | ETA: 26m06s
+[2026-11-27 00:11:36] [Nav Eval] [Eval Courses | Step 06/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 0.0000 | 104.10s/step | Elapsed: 10m25s | ETA: 24m17s
+[2026-11-27 00:12:55] [Nav Eval] [Eval Courses | Step 07/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 0.0000 | 100.40s/step | Elapsed: 11m43s | ETA: 21m45s
+[2026-11-27 00:14:02] [Nav Eval] [Eval Courses | Step 08/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 0.0000 | 96.22s/step | Elapsed: 12m50s | ETA: 19m15s
+[2026-11-27 00:15:11] [Nav Eval] [Eval Courses | Step 09/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 0.0000 | 93.21s/step | Elapsed: 13m59s | ETA: 17m05s
+[2026-11-27 00:16:12] [Nav Eval] [Eval Courses | Step 10/20] SR%: 0.0000 | SPL: 0.0000 | WPs: 0 | Haz%: 0.0000 | 90.04s/step | Elapsed: 15m00s | ETA: 15m00s
+[2026-11-27 00:16:12] [Nav Eval] [Eval Courses | Step 11/20] SR%: 9.0909 | SPL: 0.0909 | WPs: 1 | Haz%: 0.0000 | 81.88s/step | Elapsed: 15m01s | ETA: 12m17s
+[2026-11-27 00:16:14] [Nav Eval] [Eval Courses | Step 12/20] SR%: 16.6667 | SPL: 0.1667 | WPs: 2 | Haz%: 0.0000 | 75.17s/step | Elapsed: 15m02s | ETA: 10m01s
+[2026-11-27 00:17:20] [Nav Eval] [Eval Courses | Step 13/20] SR%: 15.3846 | SPL: 0.1538 | WPs: 2 | Haz%: 0.0000 | 74.51s/step | Elapsed: 16m09s | ETA: 08m42s
+[2026-11-27 00:19:03] [Nav Eval] [Eval Courses | Step 14/20] SR%: 14.2857 | SPL: 0.1429 | WPs: 2 | Haz%: 0.0000 | 76.55s/step | Elapsed: 17m52s | ETA: 07m39s
+[2026-11-27 00:20:58] [Nav Eval] [Eval Courses | Step 15/20] SR%: 13.3333 | SPL: 0.1333 | WPs: 2 | Haz%: 0.0000 | 79.06s/step | Elapsed: 19m46s | ETA: 06m35s
+[2026-11-27 00:22:43] [Nav Eval] [Eval Courses | Step 16/20] SR%: 12.5000 | SPL: 0.1250 | WPs: 2 | Haz%: 0.0000 | 80.70s/step | Elapsed: 21m31s | ETA: 05m23s
+[2026-11-27 00:22:44] [Nav Eval] [Eval Courses | Step 17/20] SR%: 17.6471 | SPL: 0.1765 | WPs: 3 | Haz%: 0.0000 | 75.99s/step | Elapsed: 21m32s | ETA: 03m48s
+[2026-11-27 00:24:36] [Nav Eval] [Eval Courses | Step 18/20] SR%: 16.6667 | SPL: 0.1667 | WPs: 3 | Haz%: 0.0000 | 78.02s/step | Elapsed: 23m24s | ETA: 02m36s
+[2026-11-27 00:26:06] [Nav Eval] [Eval Courses | Step 19/20] SR%: 15.7895 | SPL: 0.1579 | WPs: 3 | Haz%: 0.0000 | 78.66s/step | Elapsed: 24m55s | ETA: 01m19s
+[2026-11-27 00:27:52] [Nav Eval] [Eval Courses | Step 20/20] SR%: 15.0000 | SPL: 0.1500 | WPs: 3 | Haz%: 0.0000 | 80.00s/step | Elapsed: 26m40s

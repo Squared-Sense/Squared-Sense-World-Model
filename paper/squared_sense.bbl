@@ -1,0 +1,129 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{anderson2018spl}
+Anderson, P., Chang, A., Chaplot, D.S., Dosovitskiy, A., Gupta, S., Koltun, V.,
+  et~al.: On evaluation of embodied agents. arXiv preprint arXiv:1807.06757
+  (2018). \doi{10.48550/arXiv.1807.06757}
+
+\bibitem{assran2023ijepa}
+Assran, M., Duval, Q., Misra, I., Bojanowski, P., Vincent, P., Rabbat, M.,
+  et~al.: Self-supervised learning from images with a joint-embedding
+  predictive architecture. In: Proceedings of the IEEE/CVF Conference on
+  Computer Vision and Pattern Recognition (CVPR). pp. 15619--15629 (2023).
+  \doi{10.1109/CVPR52729.2023.01499}
+
+\bibitem{ba2016layernorm}
+Ba, J.L., Kiros, J.R., Hinton, G.E.: Layer normalization. arXiv preprint
+  arXiv:1607.06450  (2016). \doi{10.48550/arXiv.1607.06450}
+
+\bibitem{baker2022vpt}
+Baker, B., Akkaya, I., Zhokhov, P., Huizinga, J., Tang, J., Farhi, D., et~al.:
+  Video pretraining ({VPT}): Learning to act by watching unlabeled online
+  videos. In: Advances in Neural Information Processing Systems (NeurIPS).
+  vol.~35, pp. 24639--24654 (2022). \doi{10.5555/3600270.3602052}
+
+\bibitem{bardes2024vjepa}
+Bardes, A., Garrido, Q., Ponce, J., Chen, X., Rabbat, M., LeCun, Y., et~al.:
+  Revisiting feature prediction for learning visual representations from video.
+  Transactions on Machine Learning Research (TMLR)  (2024).
+  \doi{10.48550/arXiv.2404.08471}
+
+\bibitem{bardes2022vicreg}
+Bardes, A., Ponce, J., LeCun, Y.: {VICReg}: Variance-invariance-covariance
+  regularization for self-supervised learning. In: International Conference on
+  Learning Representations (ICLR) (2022). \doi{10.48550/arXiv.2105.04906}
+
+\bibitem{fan2022minedojo}
+Fan, L., Wang, G., Jiang, Y., Mandlekar, A., Yang, Y., Zhu, H., et~al.:
+  {MineDojo}: Building open-ended embodied agents with internet-scale
+  knowledge. In: Advances in Neural Information Processing Systems (NeurIPS).
+  vol.~35, pp. 18343--18362 (2022). \doi{10.5555/3600270.3601579}
+
+\bibitem{garrido2023rankme}
+Garrido, Q., Balestriero, R., Najman, L., LeCun, Y.: {RankMe}: Assessing the
+  downstream performance of pretrained self-supervised representations by their
+  rank. In: Proceedings of the International Conference on Machine Learning
+  (ICML). pp. 10929--10974 (2023). \doi{10.48550/arXiv.2210.02885}
+
+\bibitem{grill2020byol}
+Grill, J.B., Strub, F., Altch{\'e}, F., Tallec, C., Richemond, P.H.,
+  Buchatskaya, E., et~al.: Bootstrap your own latent: A new approach to
+  self-supervised learning. In: Advances in Neural Information Processing
+  Systems (NeurIPS). vol.~33, pp. 21271--21284 (2020).
+  \doi{10.5555/3495724.3497508}
+
+\bibitem{guss2019minerl}
+Guss, W.H., Houghton, B., Topin, N., Wang, P., Codel, C., Veloso, M., et~al.:
+  {MineRL}: A large-scale dataset of {Minecraft} demonstrations. In:
+  Proceedings of the International Joint Conference on Artificial Intelligence
+  (IJCAI). pp. 2442--2448 (2019). \doi{10.24963/ijcai.2019/339}
+
+\bibitem{ha2018worldmodels}
+Ha, D., Schmidhuber, J.: Recurrent world models facilitate policy evolution.
+  In: Advances in Neural Information Processing Systems (NeurIPS). vol.~31, pp.
+  2450--2462 (2018). \doi{10.5555/3327757.3327982}
+
+\bibitem{hafner2023dreamerv3}
+Hafner, D., Pasukonis, J., Ba, J., Lillicrap, T.: Mastering diverse domains
+  through world models. In: Nature. vol.~640, pp. 647--653 (2025).
+  \doi{10.1038/s41586-025-08744-2}
+
+\bibitem{he2022mae}
+He, K., Chen, X., Xie, S., Li, Y., Doll{\'a}r, P., Girshick, R.: Masked
+  autoencoders are scalable vision learners. In: Proceedings of the IEEE/CVF
+  Conference on Computer Vision and Pattern Recognition (CVPR). pp.
+  16000--16009 (2022). \doi{10.1109/CVPR52688.2022.01553}
+
+\bibitem{hu2018squeeze}
+Hu, J., Shen, L., Sun, G.: Squeeze-and-excitation networks. In: Proceedings of
+  the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR).
+  pp. 7132--7141 (2018). \doi{10.1109/CVPR.2018.00745}
+
+\bibitem{lecun2022path}
+LeCun, Y.: A path towards autonomous machine intelligence (version 0.9.2).
+  OpenReview Preprint  (2022)
+
+\bibitem{liu2018coordconv}
+Liu, R., Lehman, J., Molino, P., Such, F.P., Frank, E., Sergeev, A., et~al.: An
+  intriguing failing of convolutional neural networks and the {CoordConv}
+  solution. In: Advances in Neural Information Processing Systems (NeurIPS).
+  vol.~31, pp. 9605--9616 (2018). \doi{10.5555/3327757.3328647}
+
+\bibitem{liu2022convnet}
+Liu, Z., Mao, H., Wu, C.Y., Feichtenhofer, C., Darrell, T., Xie, S.: A
+  {ConvNet} for the 2020s. In: Proceedings of the IEEE/CVF Conference on
+  Computer Vision and Pattern Recognition (CVPR). pp. 11976--11986 (2022).
+  \doi{10.1109/CVPR52688.2022.01167}
+
+\bibitem{loshchilov2019adamw}
+Loshchilov, I., Hutter, F.: Decoupled weight decay regularization. In:
+  International Conference on Learning Representations (ICLR) (2019).
+  \doi{10.48550/arXiv.1711.05101}
+
+\bibitem{schulman2017ppo}
+Schulman, J., Wolski, F., Dhariwal, P., Radford, A., Klimov, O.: Proximal
+  policy optimization algorithms. arXiv preprint arXiv:1707.06347  (2017).
+  \doi{10.48550/arXiv.1707.06347}
+
+\bibitem{vaswani2017attention}
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A.N.,
+  et~al.: Attention is all you need. In: Advances in Neural Information
+  Processing Systems (NeurIPS). vol.~30, pp. 5998--6008 (2017).
+  \doi{10.5555/3295222.3295349}
+
+\bibitem{wang2023voyager}
+Wang, G., Xie, Y., Jiang, Y., Mandlekar, A., Xiao, C., Zhu, Y., et~al.:
+  Voyager: An open-ended embodied agent with large language models. In:
+  Transactions on Machine Learning Research (TMLR) (2024).
+  \doi{10.48550/arXiv.2305.16291}
+
+\bibitem{zbontar2021barlow}
+Zbontar, J., Jing, L., Misra, I., LeCun, Y., Deny, S.: Barlow twins:
+  Self-supervised learning via redundancy reduction. In: Proceedings of the
+  International Conference on Machine Learning (ICML). pp. 12310--12320 (2021).
+  \doi{10.48550/arXiv.2103.03230}
+
+\end{thebibliography}

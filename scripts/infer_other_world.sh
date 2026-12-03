@@ -50,7 +50,7 @@ if [[ -z "$POLICY_CKPT" ]]; then
   if [[ -f "$WORLD_CKPT" ]]; then
     POLICY_CKPT="$WORLD_CKPT"
   elif [[ "$MODEL_TYPE" == "m1_full" ]]; then
-    POLICY_CKPT=$([[ "$TASK" == "rl2" ]] && echo "checkpoints/ppo_nav_m1_rl2/latest_ppo.pkl" || echo "checkpoints/ppo_nav_m1_overnight/best_ppo.pkl")
+    POLICY_CKPT=$([[ "$TASK" == "rl2" ]] && echo "checkpoints/ppo_nav_m1_rl2/best_ppo.pkl" || echo "checkpoints/ppo_nav_m1_overnight/best_ppo.pkl")
   else
     POLICY_CKPT=$([[ "$TASK" == "rl2" ]] && echo "checkpoints/ppo_nav_m2_rl2/best_ppo.pkl" || echo "checkpoints/ppo_nav_m2_overnight/best_ppo.pkl")
   fi

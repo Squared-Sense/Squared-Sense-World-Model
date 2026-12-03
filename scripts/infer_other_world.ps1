@@ -49,7 +49,7 @@ if (-not $PolicyCkpt) {
     if (Test-Path $WorldCkpt) {
         $PolicyCkpt = $WorldCkpt
     } elseif ($ModelType -eq "m1_full") {
-        $PolicyCkpt = if ($Task -eq "rl2") { "checkpoints/ppo_nav_m1_rl2/latest_ppo.pkl" } else { "checkpoints/ppo_nav_m1_overnight/best_ppo.pkl" }
+        $PolicyCkpt = if ($Task -eq "rl2") { "checkpoints/ppo_nav_m1_rl2/best_ppo.pkl" } else { "checkpoints/ppo_nav_m1_overnight/best_ppo.pkl" }
     } else {
         $PolicyCkpt = if ($Task -eq "rl2") { "checkpoints/ppo_nav_m2_rl2/best_ppo.pkl" } else { "checkpoints/ppo_nav_m2_overnight/best_ppo.pkl" }
     }

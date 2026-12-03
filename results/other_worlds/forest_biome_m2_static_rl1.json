@@ -1,0 +1,20 @@
+{
+  "success_rate_pct": 85.0,
+  "spl": 0.8327864101664477,
+  "spl_pct": 83.27864101664477,
+  "chns": 79.42707804026898,
+  "compass_visible_pct": 100.0,
+  "compass_occlusion_prob": 0.0,
+  "flash_compass_ticks": 0,
+  "waypoint_completion_pct": 85.0,
+  "mean_targets_reached": 0.85,
+  "num_targets": 1,
+  "hazard_collision_rate_pct": 5.0,
+  "empirical_mflops_per_step": 1770.06,
+  "latency_ms_per_step": 17.54590421395318,
+  "use_gating": false,
+  "total_episodes": 20,
+  "total_steps": 831,
+  "mean_episode_length": 41.55,
+  "avg_steps_to_target_1": 4.764705882352941
+}

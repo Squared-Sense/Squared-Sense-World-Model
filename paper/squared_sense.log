@@ -1,0 +1,583 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.24)  27 NOV 2026 00:45
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**./squared_sense.tex
+(squared_sense.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(llncs.cls
+Document Class: llncs 2026/09/03 v2.25 
+ LaTeX document class for Lecture Notes in Computer Science
+(C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/base\size10.clo
+File: size10.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count275
+\c@section=\count276
+\c@subsection=\count277
+\c@subsubsection=\count278
+\c@paragraph=\count279
+\c@subparagraph=\count280
+\c@figure=\count281
+\c@table=\count282
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen148
+)
+(C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/tools\multicol.sty
+Package: multicol 2025/10/21 v2.0b multicolumn formatting (FMi)
+\c@tracingmulticols=\count283
+\mult@box=\box53
+\multicol@leftmargin=\dimen149
+\c@unbalance=\count284
+\c@collectmore=\count285
+\doublecol@number=\count286
+\multicoltolerance=\count287
+\multicolpretolerance=\count288
+\full@width=\dimen150
+\page@free=\dimen151
+\premulticols=\dimen152
+\postmulticols=\dimen153
+\multicolsep=\skip51
+\multicolbaselineskip=\skip52
+\partial@page=\box54
+\last@line=\box55
+\mc@boxedresult=\box56
+\maxbalancingoverflow=\dimen154
+\mult@rightbox=\box57
+\mult@grightbox=\box58
+\mult@firstbox=\box59
+\mult@gfirstbox=\box60
+\@tempa=\box61
+\@tempa=\box62
+\@tempa=\box63
+\@tempa=\box64
+\@tempa=\box65
+\@tempa=\box66
+\@tempa=\box67
+\@tempa=\box68
+\@tempa=\box69
+\@tempa=\box70
+\@tempa=\box71
+\@tempa=\box72
+\@tempa=\box73
+\@tempa=\box74
+\@tempa=\box75
+\@tempa=\box76
+\@tempa=\box77
+\@tempa=\box78
+\@tempa=\box79
+\@tempa=\box80
+\@tempa=\box81
+\@tempa=\box82
+\@tempa=\box83
+\@tempa=\box84
+\@tempa=\box85
+\@tempa=\box86
+\@tempa=\box87
+\@tempa=\box88
+\@tempa=\box89
+\@tempa=\box90
+\@tempa=\box91
+\@tempa=\box92
+\@tempa=\box93
+\@tempa=\box94
+\@tempa=\box95
+\@tempa=\box96
+\c@minrows=\count289
+\c@columnbadness=\count290
+\c@finalcolumnbadness=\count291
+\last@try=\dimen155
+\multicolovershoot=\dimen156
+\multicolundershoot=\dimen157
+\mult@nat@firstbox=\box97
+\colbreak@box=\box98
+\mc@col@check@num=\count292
+\g__mc_curr_col_int=\count293
+)
+(aliascnt.sty
+Package: aliascnt 2009/09/08 v1.3 Alias counter (HO)
+ (remreset.sty))
+\c@chapter=\count294
+LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 379.
+LaTeX Font Info:    Redeclaring math symbol \Delta on input line 380.
+LaTeX Font Info:    Redeclaring math symbol \Theta on input line 381.
+LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 382.
+LaTeX Font Info:    Redeclaring math symbol \Xi on input line 383.
+LaTeX Font Info:    Redeclaring math symbol \Pi on input line 384.
+LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 385.
+LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 386.
+LaTeX Font Info:    Redeclaring math symbol \Phi on input line 387.
+LaTeX Font Info:    Redeclaring math symbol \Psi on input line 388.
+LaTeX Font Info:    Redeclaring math symbol \Omega on input line 389.
+LaTeX Info: Redefining \vec on input line 394.
+\tocchpnum=\dimen158
+\tocsecnum=\dimen159
+\tocsectotal=\dimen160
+\tocsubsecnum=\dimen161
+\tocsubsectotal=\dimen162
+\tocsubsubsecnum=\dimen163
+\tocsubsubsectotal=\dimen164
+\tocparanum=\dimen165
+\tocparatotal=\dimen166
+\tocsubparanum=\dimen167
+\@tempcntc=\count295
+\fnindent=\dimen168
+\c@@inst=\count296
+\c@@auth=\count297
+\c@auco=\count298
+\instindent=\dimen169
+\authrun=\box99
+\authorrunning=\toks17
+\tocauthor=\toks18
+\titrun=\box100
+\titlerunning=\toks19
+\toctitle=\toks20
+\c@theorem=\count299
+\c@case=\count300
+\c@conjecture=\count301
+\c@corollary=\count302
+\c@definition=\count303
+\c@example=\count304
+\c@exercise=\count305
+\c@lemma=\count306
+\c@note=\count307
+\c@problem=\count308
+\c@property=\count309
+\c@proposition=\count310
+\c@question=\count311
+\c@solution=\count312
+\c@remark=\count313
+\headlineindent=\dimen170
+\DescriptionTexts=\write3
+\openout3 = `DescriptionTexts.txt'.
+
+\c@Dfigchecks=\count314
+)
+(C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+)
+(C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+(C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
+\@mathmargin=\skip53
+
+For additional information on amsmath, use the `?' option.
+(C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+
+(C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks21
+\ex@=\dimen171
+))
+(C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen172
+)
+(C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count315
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count316
+\leftroot@=\count317
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count318
+\DOTSCASE@=\count319
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box101
+\strutbox@=\box102
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen173
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+
+
+Package amsmath Warning: Unable to redefine math accent \vec.
+
+\macc@depth=\count320
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count321
+\dotsspace@=\muskip18
+\c@parentequation=\count322
+\dspbrk@lvl=\count323
+\tag@help=\toks22
+\row@=\count324
+\column@=\count325
+\maxfields@=\count326
+\andhelp@=\toks23
+\eqnshift@=\dimen174
+\alignsep@=\dimen175
+\tagshift@=\dimen176
+\tagwidth@=\dimen177
+\totwidth@=\dimen178
+\lineht@=\dimen179
+\@envbody=\toks24
+\multlinegap=\skip54
+\multlinetaggap=\skip55
+\mathdisplay@stack=\toks25
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+) (C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+)) (C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.st
+y
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+
+(C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks26
+)
+(C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
+(C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.c
+fg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+
+(C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen180
+\Gin@req@width=\dimen181
+)
+(C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen182
+\lightrulewidth=\dimen183
+\cmidrulewidth=\dimen184
+\belowrulesep=\dimen185
+\belowbottomsep=\dimen186
+\aboverulesep=\dimen187
+\abovetopsep=\dimen188
+\cmidrulesep=\dimen189
+\cmidrulekern=\dimen190
+\defaultaddspace=\dimen191
+\@cmidla=\count327
+\@cmidlb=\count328
+\@aboverulesep=\dimen192
+\@belowrulesep=\dimen193
+\@thisruleclass=\count329
+\@lastruleclass=\count330
+\@thisrulewidth=\dimen194
+)
+(C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+\col@sep=\dimen195
+\ar@mcellbox=\box103
+\extrarowheight=\dimen196
+\NC@list=\toks27
+\extratabsurround=\skip56
+\backup@length=\skip57
+\ar@cellbox=\box104
+)
+(C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/cite\cite.sty
+LaTeX Info: Redefining \cite on input line 302.
+LaTeX Info: Redefining \nocite on input line 332.
+Package: cite 2015/02/27  v 5.5
+)
+(C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
+tex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count331
+) (squared_sense.aux)
+\openout1 = `squared_sense.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+
+(C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
+ii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count332
+\scratchdimen=\dimen197
+\scratchbox=\box105
+\nofMPsegments=\count333
+\nofMParguments=\count334
+\everyMPshowfont=\toks28
+\MPscratchCnt=\count335
+\MPscratchDim=\dimen198
+\MPnumerator=\count336
+\makeMPintoPDFobject=\count337
+\everyMPtoPDFconversion=\toks29
+)
+(C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
+ase.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.c
+fg
+File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
+))
+LaTeX Font Info:    Trying to load font information for U+msa on input line 28.
+
+ (C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 28.
+
+
+(C:\Users\algor\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+[1
+
+{C:/Users/algor/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}]
+<lod_figs/LOD0_stony_peaks.png, id=23, 1460.45625pt x 1460.45625pt>
+File: lod_figs/LOD0_stony_peaks.png Graphic file (type png)
+<use lod_figs/LOD0_stony_peaks.png>
+Package pdftex.def Info: lod_figs/LOD0_stony_peaks.png  used on input line 87.
+(pdftex.def)             Requested size: 83.31155pt x 83.30035pt.
+<lod_figs/LOD1_stony_peaks.png, id=25, 1225.57875pt x 1225.57875pt>
+File: lod_figs/LOD1_stony_peaks.png Graphic file (type png)
+<use lod_figs/LOD1_stony_peaks.png>
+Package pdftex.def Info: lod_figs/LOD1_stony_peaks.png  used on input line 92.
+(pdftex.def)             Requested size: 83.31155pt x 83.29337pt.
+<lod_figs/LOD2_stony_peaks.png, id=26, 897.3525pt x 897.3525pt>
+File: lod_figs/LOD2_stony_peaks.png Graphic file (type png)
+<use lod_figs/LOD2_stony_peaks.png>
+Package pdftex.def Info: lod_figs/LOD2_stony_peaks.png  used on input line 97.
+(pdftex.def)             Requested size: 83.31155pt x 83.30504pt.
+ [2]
+[3 <./lod_figs/LOD0_stony_peaks.png> <./lod_figs/LOD1_stony_peaks.png> <./lod_f
+igs/LOD2_stony_peaks.png>] [4] [5]
+<fig1.pdf, id=50, 611.16895pt x 219.86504pt>
+File: fig1.pdf Graphic file (type pdf)
+<use fig1.pdf>
+Package pdftex.def Info: fig1.pdf  used on input line 194.
+(pdftex.def)             Requested size: 312.40906pt x 112.388pt.
+ [6]
+<lod_figs/LOD0_lush_caves.png, id=55, 1236.11812pt x 1236.11812pt>
+File: lod_figs/LOD0_lush_caves.png Graphic file (type png)
+<use lod_figs/LOD0_lush_caves.png>
+Package pdftex.def Info: lod_figs/LOD0_lush_caves.png  used on input line 240.
+(pdftex.def)             Requested size: 83.31155pt x 83.31177pt.
+<lod_figs/LOD0_dripstone_caves.png, id=56, 1461.96187pt x 1461.96187pt>
+File: lod_figs/LOD0_dripstone_caves.png Graphic file (type png)
+<use lod_figs/LOD0_dripstone_caves.png>
+Package pdftex.def Info: lod_figs/LOD0_dripstone_caves.png  used on input line 
+245.
+(pdftex.def)             Requested size: 83.31155pt x 83.297pt.
+<lod_figs/squared_sense_lnee_figure_1795713731344.png, id=57, 1316.66907pt x 12
+85.80376pt>
+File: lod_figs/squared_sense_lnee_figure_1795713731344.png Graphic file (type p
+ng)
+<use lod_figs/squared_sense_lnee_figure_1795713731344.png>
+Package pdftex.def Info: lod_figs/squared_sense_lnee_figure_1795713731344.png  
+used on input line 250.
+(pdftex.def)             Requested size: 83.31155pt x 81.34352pt.
+<fig3.pdf, id=58, 615.96873pt x 220.52626pt>
+File: fig3.pdf Graphic file (type pdf)
+<use fig3.pdf>
+Package pdftex.def Info: fig3.pdf  used on input line 279.
+(pdftex.def)             Requested size: 312.40906pt x 111.8511pt.
+ [7 <./fig1.pdf>] (squared_sense.bbl
+Underfull \hbox (badness 1552) in paragraph at lines 12--17
+\T1/cmr/m/n/9 tive ar-chi-tec-ture. In: Pro-ceed-ings of the IEEE/CVF Con-fer-e
+nce on Com-
+ []
+
+
+Underfull \hbox (badness 2608) in paragraph at lines 12--17
+\T1/cmr/m/n/9 puter Vi-sion and Pat-tern Recog-ni-tion (CVPR). pp. 15619--15629
+ (2023).
+ []
+
+[8 <./lod_figs/LOD0_lush_caves.png> <./lod_figs/LOD0_dripstone_caves.png> <./lo
+d_figs/squared_sense_lnee_figure_1795713731344.png>]
+Underfull \hbox (badness 2334) in paragraph at lines 19--21
+[]\T1/cmr/m/n/9 Ba, J.L., Kiros, J.R., Hin-ton, G.E.: Layer nor-mal-iza-tion. a
+rXiv preprint
+ []
+
+
+Underfull \hbox (badness 2253) in paragraph at lines 29--33
+[]\T1/cmr/m/n/9 Bardes, A., Gar-rido, Q., Ponce, J., Chen, X., Rab-bat, M., Le-
+Cun, Y.,
+ []
+
+
+Underfull \hbox (badness 6094) in paragraph at lines 29--33
+\T1/cmr/m/n/9 et al.: Re-vis-it-ing fea-ture pre-dic-tion for learn-ing vi-sual
+ rep-re-sen-ta-tions
+ []
+
+
+Underfull \hbox (badness 1975) in paragraph at lines 29--33
+\T1/cmr/m/n/9 from video. Trans-ac-tions on Ma-chine Learn-ing Re-search (TMLR)
+ (2024).
+ []
+
+[9 <./fig3.pdf>]
+Underfull \hbox (badness 3907) in paragraph at lines 70--73
+[]\T1/cmr/m/n/9 Hafner, D., Pa-suko-nis, J., Ba, J., Lil-l-i-crap, T.: Mas-ter-
+ing di-verse do-
+ []
+
+
+Underfull \hbox (badness 2486) in paragraph at lines 70--73
+\T1/cmr/m/n/9 mains through world mod-els. In: Na-ture. vol. 640, pp. 647--653 
+(2025).
+ []
+
+
+Underfull \hbox (badness 2237) in paragraph at lines 96--100
+[]\T1/cmr/m/n/9 Liu, Z., Mao, H., Wu, C.Y., Fe-icht-en-hofer, C., Dar-rell, T.,
+ Xie, S.: A
+ []
+
+
+Underfull \hbox (badness 1152) in paragraph at lines 96--100
+\T1/cmr/m/n/9 Con-vNet for the 2020s. In: Pro-ceed-ings of the IEEE/CVF Con-fer
+-ence on
+ []
+
+
+Underfull \hbox (badness 7203) in paragraph at lines 102--105
+[]\T1/cmr/m/n/9 Loshchilov, I., Hut-ter, F.: De-cou-pled weight de-cay reg-u-la
+r-iza-tion. In:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 102--105
+\T1/cmr/m/n/9 In-ter-na-tional Con-fer-ence on Learn-ing Rep-re-sen-ta-tions (I
+CLR) (2019).
+ []
+
+
+Underfull \hbox (badness 1874) in paragraph at lines 107--110
+[]\T1/cmr/m/n/9 Schulman, J., Wol-ski, F., Dhari-wal, P., Rad-ford, A., Klimov,
+ O.: Prox-i-
+ []
+
+
+Underfull \hbox (badness 2460) in paragraph at lines 112--116
+[]\T1/cmr/m/n/9 Vaswani, A., Shazeer, N., Par-mar, N., Uszko-r-eit, J., Jones, 
+L., Gomez,
+ []
+
+
+Underfull \hbox (badness 4608) in paragraph at lines 112--116
+\T1/cmr/m/n/9 A.N., et al.: At-ten-tion is all you need. In: Ad-vances in Neu-r
+al In-
+ []
+
+
+Underfull \hbox (badness 2856) in paragraph at lines 112--116
+\T1/cmr/m/n/9 for-ma-tion Pro-cess-ing Sys-tems (NeurIPS). vol. 30, pp. 5998--6
+008 (2017).
+ []
+
+
+Underfull \hbox (badness 7963) in paragraph at lines 118--122
+[]\T1/cmr/m/n/9 Wang, G., Xie, Y., Jiang, Y., Man-dlekar, A., Xiao, C., Zhu, Y.
+,
+ []
+
+
+Underfull \hbox (badness 6625) in paragraph at lines 118--122
+\T1/cmr/m/n/9 et al.: Voy-ager: An open-ended em-bod-ied agent with large lan-g
+uage
+ []
+
+
+Underfull \hbox (badness 2158) in paragraph at lines 118--122
+\T1/cmr/m/n/9 mod-els. In: Trans-ac-tions on Ma-chine Learn-ing Re-search (TMLR
+) (2024).
+ []
+
+) [10] (squared_sense.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+ ***********
+ ) 
+Here is how much of TeX's memory you used:
+ 3763 strings out of 467871
+ 54903 string characters out of 5418375
+ 474165 words of memory out of 5000000
+ 32594 multiletter control sequences out of 15000+600000
+ 645275 words of font info for 82 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 57i,13n,65p,1310b,317s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ <C:\Users\algor\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm
+0600.pk> <C:\Users\algor\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi52
+5\ectt0800.pk> <C:\Users\algor\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec
+/dpi600\ecbx0700.pk> <C:\Users\algor\AppData\Local\MiKTeX\fonts/pk/ljfour/jknap
+pen/ec/dpi600\ecrm0700.pk> <C:\Users\algor\AppData\Local\MiKTeX\fonts/pk/ljfour
+/jknappen/ec/dpi600\ectt1000.pk> <C:\Users\algor\AppData\Local\MiKTeX\fonts/pk/
+ljfour/jknappen/ec/dpi600\ecti1000.pk> <C:\Users\algor\AppData\Local\MiKTeX\fon
+ts/pk/ljfour/jknappen/ec/dpi600\ecbx1000.pk> <C:\Users\algor\AppData\Local\MiKT
+eX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1200.pk> <C:\Users\algor\AppData\Loca
+l\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm0900.pk> <C:\Users\algor\AppDat
+a\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx0900.pk> <C:\Users\algor\
+AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt0900.pk> <C:\Users\
+algor\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0900.pk> <C:\
+Users\algor\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1000.pk
+> <C:\Users\algor\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1
+440.pk><C:/Users/algor/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfont
+s/cm/cmbx10.pfb><C:/Users/algor/AppData/Local/Programs/MiKTeX/fonts/type1/publi
+c/amsfonts/cm/cmex10.pfb><C:/Users/algor/AppData/Local/Programs/MiKTeX/fonts/ty
+pe1/public/amsfonts/cm/cmmi10.pfb><C:/Users/algor/AppData/Local/Programs/MiKTeX
+/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/algor/AppData/Local/Program
+s/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/algor/AppData/Local
+/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi9.pfb><C:/Users/algor/AppDa
+ta/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/alg
+or/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr5.pfb><C:/Us
+ers/algor/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb
+><C:/Users/algor/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/c
+mr7.pfb><C:/Users/algor/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfon
+ts/cm/cmr9.pfb><C:/Users/algor/AppData/Local/Programs/MiKTeX/fonts/type1/public
+/amsfonts/cm/cmsy10.pfb><C:/Users/algor/AppData/Local/Programs/MiKTeX/fonts/typ
+e1/public/amsfonts/cm/cmsy7.pfb><C:/Users/algor/AppData/Local/Programs/MiKTeX/f
+onts/type1/public/amsfonts/cm/cmsy9.pfb><C:/Users/algor/AppData/Local/Programs/
+MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on squared_sense.pdf (10 pages, 5306391 bytes).
+PDF statistics:
+ 935 PDF objects out of 1000 (max. 8388607)
+ 0 named destinations out of 1000 (max. 500000)
+ 41 words of extra memory for PDF output out of 10000 (max. 10000000)
+

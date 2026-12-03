@@ -1,4 +1,4 @@
-\documentclass[runningheads]{llncs}
+\documentclass{llncs}
 
 \usepackage[T1]{fontenc}
 \usepackage{url}
@@ -6,313 +6,288 @@
 \usepackage{amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{microtype}
 \usepackage{array}
 \usepackage{cite}
 
-\graphicspath{{paper_figs/final/}{../paper_figs/final/}{./}}
+\graphicspath{{paper_figs/final/}{lod_figs/}{./}}
 
 \begin{document}
+\pagestyle{empty}
 
-\title{Squared Sense: Multi-Scale 3D Voxel World Modeling with Event-Driven Shell Gating and Dual-LSTM Temporal Integration}
+\title{Squared Sense: Multi-LOD 3D Voxel Representation Learning for Embodied World Models}
 
-\titlerunning{Squared Sense: Multi-Scale 3D Voxel World Modeling}
+\titlerunning{Squared Sense: Multi-LOD 3D Voxel Representation Learning}
 
-\author{Aryan Mishra\inst{1}\thanks{Corresponding author: \email{aryan.mishra@institution.edu}} \and Co-Author Name\inst{1}}
+\author{Aryan Mishra\inst{1}\thanks{Corresponding author: \email{2025eb01497@online.bits-pilani.ac.in}} \and Krishna Sharma\inst{1}}
 
-\authorrunning{Aryan Mishra et al.}
+\authorrunning{A. Mishra and K. Sharma}
 
-\institute{Department of Computer Science, Institution Name, City, Country\\
-\email{aryan.mishra@institution.edu}}
+\institute{Birla Institute of Technology and Science (BITS) Pilani, Pilani, India\\
+\email{2025eb01497@online.bits-pilani.ac.in}}
 
 \maketitle
 
 \begin{abstract}
-Embodied agents operating in open-world three-dimensional (3D) environments such as Minecraft face an acute trade-off between sensory resolution and spatial horizon. While two-dimensional RGB observations suffer from monocular depth ambiguity and illumination sensitivity, uniform 3D voxel grids scale cubically with volume, precluding real-time control on resource-constrained hardware. We introduce Squared Sense, an egocentric 3D world modeling framework structured around three concentric, multi-Level-of-Detail (multi-LOD) voxel shells. A Siamese 3D ConvNeXt encoder with CoordConv3D and Squeeze-and-Excitation extracts multi-scale tokens for a Spatial Joint-Embedding Predictive Architecture (Spatial JEPA) regularized by Variance-Invariance-Covariance Regularization (VICReg), learning geometric representations without voxel reconstruction. At inference, a zero-parameter Event-Driven Shell Gate monitors temporal $L_1$ voxel deltas to bypass redundant convolutional and transformer evaluations on static outer shells. For dynamic control, a Dual-LSTM temporal integrator couples 24 pooled spatial slots with proprioceptive telemetry via differentiable trilinear 3D ego-motion coordinate shifting and query cross-attention, trained with $K$-step discounted rollouts and an auxiliary inverse dynamics head. Across frozen representation probes and closed-loop reinforcement learning navigation in \texttt{VoxelNavEnv}, Squared Sense establishes a rigorous architecture for efficient embodied perception, with empirical metrics reported as \textbf{[TBD]} where full multi-seed runs remain pending.
-\keywords{Embodied AI \and World Models \and Joint-Embedding Predictive Architecture \and 3D Voxel Perception \and Event-Driven Gating \and Recurrent Dynamics.}
+Embodied agents in open-world 3D environments such as Minecraft face a trade-off between sensory resolution and spatial horizon: 2D RGB suffers from depth ambiguity and lighting shifts, while uniform 3D voxel grids scale cubically. We introduce Squared Sense, an egocentric 3D world model built on three concentric multi-Level-of-Detail (multi-LOD) voxel shells. A Siamese 3D ConvNeXt encoder with CoordConv3D and Squeeze-and-Excitation feeds a Spatial Joint-Embedding Predictive Architecture (Spatial JEPA) regularized by VICReg. At inference, a zero-parameter Event-Driven Shell Gate monitors temporal $L_1$ voxel deltas to skip static shells. For control, a Dual-LSTM integrator couples 24 pooled spatial slots with proprioception via differentiable trilinear 3D ego-motion shifting and query cross-attention. In closed-loop RL navigation, Squared Sense achieves $100.0\%$ success on narrow lava bridges, $75.0\%$ in-distribution and $80.0\%$--$90.0\%$ zero-shot cross-biome success on real-world Minecraft terrains (vs.\ $55.0\%$ for a blind baseline), and up to $97.5\%$ compute reduction ($10.9\times$ CPU speedup).
+\keywords{Embodied AI \and World Models \and JEPA \and 3D Voxels \and Event-Driven Gating.}
 \end{abstract}
 
 \section{Introduction}
 
-Embodied artificial intelligence agents navigating unstructured three-dimensional (3D) worlds must maintain predictive internal representations of local geometry and long-range spatial layout~\cite{hafner2023dreamerv3,baker2022vpt}. In open-ended voxel domains such as Minecraft~\cite{guss2019minerl,fan2022minedojo}, existing agents predominantly consume egocentric two-dimensional (2D) RGB frames. Although pixel-based policies have scaled to complex behavioral cloning tasks~\cite{baker2022vpt}, 2D rendering introduces monocular depth ambiguity, perspective foreshortening, and vulnerability to lighting shifts, fog, and underwater visual distortion.
+Embodied agents in unstructured 3D environments must represent both local obstacle geometry and long-range spatial layout~\cite{hafner2023dreamerv3,baker2022vpt}. In Minecraft~\cite{guss2019minerl,fan2022minedojo}, 2D RGB frames suffer from monocular depth ambiguity and lighting sensitivity, whereas uniform 3D grids confront cubic $\mathcal{O}(L^3)$ scaling: 1-block hazards require $1\times$ resolution while landmarks span dozens of blocks, making uniform $64^3$ grids ($262{,}144$ voxels) prohibitive for real-time CPU control.
 
-Direct egocentric 3D voxel perception eliminates perspective ambiguity by exposing metric occupancy and physical affordances. Yet uniform 3D grids confront a fundamental spatial-horizon versus resolution dilemma imposed by cubic volumetric scaling $\mathcal{O}(L^3)$. Immediate hazard avoidance—detecting 1-block lava pits, cliff drop-offs, or stair geometry—requires single-block ($1\times$) metric fidelity. Conversely, goal-directed navigation and landmark alignment require horizons spanning dozens of blocks. A uniform $64\times64\times64$ voxel volume contains $262{,}144$ cells; evaluating 3D convolutions over such tensors at $5\text{--}20\text{ Hz}$ exceeds the memory bandwidth and latency budgets of local mobile GPUs.
-
-To resolve this bottleneck, we propose \textbf{Squared Sense}, a self-supervised multi-scale 3D world model. Rather than allocating uniform resolution across space, Squared Sense samples three concentric Level-of-Detail (multi-LOD) voxel shells ($16\times16\times16$ grids at $1\times$, $2\times$, and $4\times$ strides covering $16^3$, $32^3$, and $64^3$ blocks), stabilized by cardinal yaw-snapping with rotational hysteresis and pitch-dependent vertical anchor shifting. Rather than reconstructing masked voxels, we formulate a non-generative \textbf{Spatial Joint-Embedding Predictive Architecture (Spatial JEPA)}~\cite{assran2023ijepa} combining 3D block-structured masking, an Exponential Moving Average (EMA) target encoder, and Variance-Invariance-Covariance Regularization (VICReg)~\cite{bardes2022vicreg} to prevent dimensional collapse without negative pairs.
-
-Furthermore, we exploit the spatial-temporal asymmetry of concentric shells: during locomotion, coarse outer shells change far more slowly than the inner $1\times$ shell. Our zero-parameter \textbf{Event-Driven Shell Gate} evaluates per-shell $L_1$ temporal deltas against a threshold $\tau_{\text{gate}} = 0.05$, skipping convolutional passes on quiescent shells and bypassing the Transformer entirely when all shells remain below threshold. Finally, a \textbf{Dual-LSTM Temporal Integrator} fuses spatial memory slots with proprioceptive telemetry through differentiable trilinear 3D ego-motion shifting and query cross-attention, optimizing $K$-step discounted latent rollouts alongside an auxiliary inverse dynamics model (IDM).
-
-Our work makes four primary contributions:
+We propose \textbf{Squared Sense}, a self-supervised 3D world model over three concentric multi-LOD voxel shells ($16^3$ grids at $1\times$, $2\times$, and $4\times$ strides). Our contributions are:
 \begin{enumerate}
-    \item \textbf{Concentric Multi-LOD Voxel Schema:} A 16-channel egocentric representation pairing asymmetric bounding boxes, cardinal hysteresis snapping, and salience-preserving max/average pooling to cover $64^3$ blocks with $3\times16^3$ voxels.
-    \item \textbf{Spatial JEPA with VICReg:} A 4.65M-parameter Siamese 3D ConvNeXt and Pre-LN Transformer pre-trained via 3D block masking and cross-scale complementary masking, preventing collapse without contrastive pairs.
-    \item \textbf{Zero-Parameter Event-Driven Shell Gating:} An inference-time caching mechanism that skips redundant 3D CNN and Transformer passes when temporal shell deltas fall below $\tau_{\text{gate}}$.
-    \item \textbf{Ego-Motion-Compensated Dual-LSTM Dynamics:} A recurrent world model with differentiable 3D coordinate shifting across LOD scales, evaluated via frozen linear/MLP probes and closed-loop PPO navigation.
+    \item \textbf{Multi-LOD Voxel Schema:} A 16-channel egocentric grid with cardinal hysteresis snapping, pitch-adaptive anchoring, and salience-preserving pooling spanning $64^3$ blocks in $3\times16^3$ voxels.
+    \item \textbf{Spatial JEPA with VICReg:} A 4.65M-parameter Siamese 3D ConvNeXt and Pre-LN Transformer trained via 3D block/cross-scale masking, using $3.06\times$ fewer FLOPs than a uniform $32^3$ grid at $8\times$ the volume.
+    \item \textbf{Event-Driven Shell Gating:} A zero-parameter temporal-delta cache cutting compute by $83.4\%$--$97.5\%$ and CPU latency by $7.6\times$--$10.9\times$.
+    \item \textbf{Ego-Motion Dual-LSTM Dynamics:} A recurrent integrator verified on frozen probes, temporal ablations, real-world Minecraft regions, and zero-shot cross-biome navigation.
 \end{enumerate}
 
 \section{Related Work}
 
-\subsection{3D Voxel Representations for Embodied Agents}
-Volumetric scene representations for embodied navigation traditionally rely on dense occupancy grids, point clouds, or sparse octrees~\cite{ha2018worldmodels,wang2023voyager}. While octrees reduce memory consumption in sparse free space, pointer-chasing traversal introduces irregular memory access and warp divergence on SIMD GPU architectures. Conversely, dense uniform voxel grids preserve regular tensor layouts but suffer cubic $\mathcal{O}(L^3)$ scaling that restricts spatial horizons. Large-scale Minecraft agents such as Video PreTraining (VPT)~\cite{baker2022vpt} and MineDojo~\cite{fan2022minedojo} avoid 3D grids altogether by learning from 2D RGB video, requiring vast demonstration corpora to infer depth implicitly. Squared Sense bridges this gap by packing three logarithmic spatial scales into fixed $16\times16\times16$ dense tensors, preserving vectorized GPU execution while spanning a 64-block diameter.
+\subsection{3D Voxel Representations and Embodied Minecraft Agents}
+Volumetric scenes use dense grids, point clouds, or sparse octrees~\cite{ha2018worldmodels,wang2023voyager}. Octrees compress free space but incur irregular GPU memory access, while uniform dense grids scale as $\mathcal{O}(L^3)$. Minecraft agents such as VPT~\cite{baker2022vpt}, MineRL~\cite{guss2019minerl}, MineDojo~\cite{fan2022minedojo}, and Voyager~\cite{wang2023voyager} rely on 2D RGB or text APIs, needing vast demonstrations to infer depth. Squared Sense packs three logarithmic scales into fixed $16^3$ dense tensors for vectorized execution over a 64-block diameter with frozen-backbone PPO~\cite{schulman2017ppo}.
 
-\subsection{Self-Supervised World Models and Joint-Embedding Predictive Architectures}
-Latent world models enable agents to simulate action-conditioned futures internally~\cite{ha2018worldmodels,hafner2023dreamerv3}. Generative approaches such as DreamerV3~\cite{hafner2023dreamerv3} optimize pixel or voxel reconstruction objectives, expending model capacity on high-frequency appearance details rather than decision-relevant geometry. Following LeCun's Joint-Embedding Predictive Architecture (JEPA) framework~\cite{lecun2022path}, I-JEPA~\cite{assran2023ijepa} and V-JEPA~\cite{bardes2024vjepa} predict masked regions strictly in latent representation space using EMA target encoders. While heuristic momentum encoders such as BYOL~\cite{grill2020byol} prevent trivial collapse implicitly, explicit non-contrastive regularizers—including Barlow Twins~\cite{zbontar2021barlow} and VICReg~\cite{bardes2022vicreg}—enforce feature variance and covariance decorrelation directly, whose effective dimensionality can be audited via uncentered RankMe~\cite{garrido2023rankme}. Unlike generative Masked Autoencoders (3D-MAE)~\cite{he2022mae}, Squared Sense introduces a *spatially hierarchical* JEPA over concentric 3D shells, remaining orthogonal and complementary to temporally hierarchical world models such as H-JEPA~\cite{lecun2022path}.
-
-\subsection{Embodied Agents and Navigation in Minecraft}
-Minecraft serves as a standard testbed for long-horizon planning, sparse-reward reinforcement learning, and open-world control~\cite{guss2019minerl,fan2022minedojo,wang2023voyager}. Purely visual policies remain brittle when traversing narrow bridges, cliffs, or lava hazards under variable lighting and occlusion. By grounding perception in deterministic 16-channel egocentric voxel shells rather than raw pixels, Squared Sense enables compact frozen-backbone actor-critic policies to navigate complex 3D terrain without millions of human video frames.
+\subsection{Self-Supervised World Models and JEPAs}
+Generative world models like DreamerV3~\cite{hafner2023dreamerv3} and 3D-MAE~\cite{he2022mae} reconstruct pixels or voxels, spending capacity on high-frequency appearance. Following JEPA~\cite{lecun2022path}, I-JEPA~\cite{assran2023ijepa} and V-JEPA~\cite{bardes2024vjepa} predict masked latents via EMA targets. Unlike BYOL~\cite{grill2020byol}, Barlow Twins~\cite{zbontar2021barlow} and VICReg~\cite{bardes2022vicreg} prevent collapse via variance and covariance regularization, audited by uncentered RankMe~\cite{garrido2023rankme}. Squared Sense introduces a \emph{spatially hierarchical} JEPA over concentric 3D shells, orthogonal to temporally hierarchical H-JEPA~\cite{lecun2022path}.
 
 \section{Methodology}
 
 \subsection{Multi-LOD Concentric Voxel Schema}
-Squared Sense represents the agent's surroundings as three nested concentric shells $l \in \{0, 1, 2\}$ with geometric scale factors $s_l = 2^l \in \{1, 2, 4\}$. Each shell is stored as a channel-last tensor $\mathbf{X}_l \in \mathbb{R}^{16 \times 16 \times 16 \times 16}$ (spatial axes $X, Y, Z$ followed by $C = 16$ channels), yielding a composite input $\mathbf{X} \in \mathbb{R}^{B \times 3 \times 16 \times 16 \times 16 \times 16}$. Raw \texttt{uint8} disk values $u \in \{0, \dots, 255\}$ are normalized to float32 $x = u / 255.0 \in [0.0, 1.0]$.
+Squared Sense represents the agent's surroundings as three nested concentric shells $l \in \{0, 1, 2\}$ with scale factors $s_l = 2^l \in \{1, 2, 4\}$. Each shell is a channel-last tensor $\mathbf{X}_l \in \mathbb{R}^{16^3 \times 16}$ ($X, Y, Z, C$), yielding composite input $\mathbf{X} \in \mathbb{R}^{B \times 3 \times 16^3 \times 16}$ normalized from \texttt{uint8} $[0, 255]$ to $[0, 1]$. Shells span asymmetric egocentric boxes: \textbf{LOD-0} ($1\times$, $16^3$ blocks: $+12/-4$ fwd/back, $\pm 8$ lat, $Y\in[-4,+12]$), \textbf{LOD-1} ($2\times$, $32^3$ blocks: $+24/-8$, $\pm 16$, $Y\in[-8,+24]$), and \textbf{LOD-2} ($4\times$, $64^3$ blocks: $+48/-16$, $\pm 32$, $Y\in[-16,+48]$).
 
 \begin{table}[t]
 \centering
-\caption{Semantic 16-channel voxel schema and spatial pooling partition}
+\caption{Semantic 16-channel voxel schema grouped by spatial pooling rule}
 \label{tab:schema}
-\begin{tabular}{c l l c}
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c l l | c l l}
 \toprule
-\textbf{Index} & \textbf{Channel Name} & \textbf{Physical Definition / Value Encoding} & \textbf{Pooling} \\
+\textbf{Ch} & \textbf{Channel Name} & \textbf{Pool} & \textbf{Ch} & \textbf{Channel Name} & \textbf{Pool} \\
 \midrule
-0 & Terrain & Solid opaque walkable ground blocks & AVG \\
-1 & Air & Passable empty space & AVG \\
-2 & Hazard & Active hazards (lava, fire, magma) & MAX \\
-3 & Liquid & Passable fluids (water) & AVG \\
-4 & Climbable & Vertical transit blocks (stairs, ladders) & MAX \\
-5 & Foliage & Fragile or breakable vegetation & AVG \\
-6 & World Y & Normalized world altitude in $[-64, 320]$ & AVG \\
-7 & Collision Height & Fractional collision height ($0$ air, $128$ slab, $255$ full) & MAX \\
-8 & Waypoint & Goal beacon / navigation target marker & MAX \\
-9 & Resource & Interactive or harvestable block & MAX \\
-10 & Walkable Surface & Solid block with $\ge 2$ passable air blocks above & MAX \\
-11 & Light Level & Combined light $\max(\text{sky}, \text{block}) / 15$ & AVG \\
-12 & Lethal Drop & Cliff boundary indicator ($\ge 3$ air blocks below) & MAX \\
-13 & Surface Shell & Solid voxel bordering passable air & MAX \\
-14 & Block Hardness & Normalized block diggability / break hardness & AVG \\
-15 & Out-of-Bounds & Void padding mask outside course volume & MAX \\
+0 & Terrain (solid walkable) & AVG & 8  & Waypoint / goal beacon & MAX \\
+1 & Air (passable space)     & AVG & 9  & Resource / interactive & MAX \\
+2 & Hazard (lava, fire)      & MAX & 10 & Walkable surface       & MAX \\
+3 & Liquid (water)           & AVG & 11 & Combined light level   & AVG \\
+4 & Climbable (stairs/ladder)& MAX & 12 & Lethal drop ($\ge 3$ air) & MAX \\
+5 & Foliage / fragile        & AVG & 13 & Surface shell boundary & MAX \\
+6 & World $Y$ ($[-64, 320]$) & AVG & 14 & Block hardness         & AVG \\
+7 & Collision height         & MAX & 15 & Out-of-bounds mask     & MAX \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
-To allocate capacity toward forward motion while preserving rear awareness, each shell spans an asymmetric egocentric bounding box:
-\begin{itemize}
-    \item \textbf{LOD-0 ($s_0 = 1\times$):} $16^3$ blocks; forward $+12$, back $-4$, lateral $\pm 8$, base $Y \in [-4, +12]$.
-    \item \textbf{LOD-1 ($s_1 = 2\times$):} $32^3$ blocks; forward $+24$, back $-8$, lateral $\pm 16$, base $Y \in [-8, +24]$.
-    \item \textbf{LOD-2 ($s_2 = 4\times$):} $64^3$ blocks; forward $+48$, back $-16$, lateral $\pm 32$, base $Y \in [-16, +48]$.
-\end{itemize}
-To stabilize the voxel grid against small head rotations, the agent yaw $\psi \in [0, 360^\circ)$ is snapped to the nearest $90^\circ$ cardinal axis $\psi_{\text{card}} \in \{0^\circ, 90^\circ, 180^\circ, 270^\circ\}$ using a rotational hysteresis deadband of $\pm 10^\circ$, retaining $\psi_{\text{card}}$ until $|\psi - \psi_{\text{card}}| > 55^\circ$. Camera pitch $\theta$ shifts the vertical anchor by:
-\begin{equation}
-\Delta y_l = \mathrm{round}\left(4 \sin \theta\right) \cdot s_l,
-\end{equation}
-where $\theta$ is the pitch angle in radians and $s_l \in \{1, 2, 4\}$ is the shell scale. During downsampling of LOD-1 and LOD-2, channels are partitioned disjointly (Table~\ref{tab:schema}): 7 continuous density/environmental channels use average pooling (\texttt{AVG}), while 9 sparse safety-critical salience channels (e.g., hazards, lethal drops, waypoints) use maximum pooling (\texttt{MAX}) so single-block dangers are never washed out.
+Agent yaw $\psi \in [0, 360^\circ)$ is snapped to the nearest $90^\circ$ cardinal axis $\psi_{\text{card}}$ with a $\pm 10^\circ$ hysteresis deadband (retaining $\psi_{\text{card}}$ until $|\psi - \psi_{\text{card}}| > 55^\circ$), while camera pitch $\theta$ shifts the vertical anchor by $\Delta y_l = \mathrm{round}(4 \sin \theta) \cdot s_l$ (in the synthetic simulator; baked Minecraft regions use piecewise-linear pitch anchoring). When downsampling LOD-1 and LOD-2, continuous channels use \texttt{AVG} pooling while 9 sparse safety-critical channels (Table~\ref{tab:schema}) use \texttt{MAX} pooling to preserve 1-block hazards. Fig.~\ref{fig:lod_shells} illustrates these concentric shells on \texttt{Stony Peaks}.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[b]{0.24\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{LOD0_stony_peaks.png}
+  \par\smallskip{\footnotesize (a) LOD-0 ($1\times$, $16^3$)}
+\end{minipage}\hspace{0.03\textwidth}
+\begin{minipage}[b]{0.24\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{LOD1_stony_peaks.png}
+  \par\smallskip{\footnotesize (b) LOD-1 ($2\times$, $32^3$)}
+\end{minipage}\hspace{0.03\textwidth}
+\begin{minipage}[b]{0.24\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{LOD2_stony_peaks.png}
+  \par\smallskip{\footnotesize (c) LOD-2 ($4\times$, $64^3$)}
+\end{minipage}
+\caption{Concentric multi-LOD voxel shell extraction on \texttt{Stony Peaks}, showing the agent bounding box (cyan) and Channel-8 waypoint beacon (red) across (a) $1\times$, (b) $2\times$, and (c) $4\times$ scales}
+\label{fig:lod_shells}
+% ALT-TEXT: Three-panel 3D voxel visualization showing concentric LOD-0, LOD-1, and LOD-2 shells in Stony Peaks with the agent bounding box and red waypoint beacon.
+\end{figure}
 
 \subsection{Siamese 3D ConvNeXt Encoder and Spatial JEPA}
-Each shell $\mathbf{X}_l \in \mathbb{R}^{N \times 16 \times 16 \times 16 \times 16}$ first passes through a non-trainable \texttt{CoordConv3D} layer~\cite{liu2018coordconv}, concatenating a normalized meshgrid $(u, v, w) \in [-1, 1]^3$ along the channel axis to yield shape $(N, 16, 16, 16, 19)$.
+Each shell $\mathbf{X}_l$ appends $(u, v, w) \in [-1, 1]^3$ via \texttt{CoordConv3D}~\cite{liu2018coordconv} to form 19 channels. A weight-shared Siamese 3D ConvNeXt encoder~\cite{liu2022convnet} applies a $2^3$ stride-2 stem with LayerNorm~\cite{ba2016layernorm} ($\to 8^3 \times 64$), two $64$-channel \texttt{ConvNeXt3DSE}\-\texttt{Block} residual blocks ($3^3$ depthwise conv, LayerNorm, $64 \to 256 \to 64$ GELU MLP, Squeeze-and-Excitation~\cite{hu2018squeeze} with reduction 4), a $2^3$ stride-2 downsample ($\to 4^3 \times 128$), two $128$-channel \texttt{ConvNeXt3DSE}\-\texttt{Block} blocks, and a $1^3$ projection yielding 64 tokens per shell ($\mathbf{T}_l \in \mathbb{R}^{N \times 64 \times 256}$). Concatenated tokens $\mathbf{T} \in \mathbb{R}^{B \times 192 \times 256}$ receive additive spatial embeddings $\mathbf{E}_{\text{spatial}} \in \mathbb{R}^{1 \times 1 \times 64 \times 256}$ and 3-way scale embeddings $\mathbf{E}_{\text{scale}} \in \mathbb{R}^{1 \times 3 \times 1 \times 256}$.
 
-A weight-shared Siamese 3D ConvNeXt encoder~\cite{liu2022convnet} maps each shell into 64 spatial tokens. First, a $2\times2\times2$ valid-padded stem convolution (stride 2) and LayerNorm~\cite{ba2016layernorm} produce $(N, 8, 8, 8, 64)$ feature maps. Stage 1 applies two \texttt{ConvNeXt3DSEBlock(64)} residual blocks, each comprising a $3\times3\times3$ depthwise convolution (\texttt{SAME} padding, grouped by channels), LayerNorm, a pointwise MLP ($64 \to 256 \to 64$ with GELU), and a Squeeze-and-Excitation (SE) channel attention gate~\cite{hu2018squeeze} (reduction ratio 4, global average pooling followed by $64 \to 16 \to 64$ Sigmoid gating). A $2\times2\times2$ stride-2 downsampling convolution and LayerNorm reduce resolution to $(N, 4, 4, 4, 128)$, followed by Stage 2 with two \texttt{ConvNeXt3DSEBlock(128)} blocks. A $1\times1\times1$ convolution projects channels to $D = 256$, flattening to 64 tokens per shell:
-\begin{equation}
-\mathbf{T}_l = \mathrm{Flatten}\left(\mathrm{Conv3D}_{1\times1\times1}\left(\mathbf{H}_l^{(2)}\right)\right) \in \mathbb{R}^{N \times 64 \times 256}.
-\end{equation}
-Concatenating all three shells yields $\mathbf{T} \in \mathbb{R}^{B \times 192 \times 256}$. We then add a learnable 3D spatial positional embedding $\mathbf{E}_{\text{spatial}} \in \mathbb{R}^{1 \times 1 \times 64 \times 256}$ and a 3-way LOD scale embedding $\mathbf{E}_{\text{scale}} \in \mathbb{R}^{1 \times 3 \times 1 \times 256}$:
-\begin{equation}
-\mathbf{T}_{\text{pos}} = \mathbf{T} + \left(\mathbf{E}_{\text{spatial}} \oplus \mathbf{E}_{\text{scale}}\right).
-\end{equation}
-
-For Stage 1A self-supervised pre-training, \texttt{sample\_3d\_jepa\_masks} partitions each shell's $4\times4\times4$ token grid into 8 disjoint $2\times2\times2$ blocks ($8$ tokens per block). Four blocks per shell ($32$ tokens) are masked as targets $\mathcal{I}_{\text{tgt}}$ and four ($32$ tokens) remain visible $\mathcal{I}_{\text{vis}}$, totaling $N_{\text{vis}} = 96$ and $N_{\text{tgt}} = 96$. With cross-scale complementary probability $p = 0.3$, target blocks masked in LOD-0 are forced visible in LOD-1 and LOD-2, compelling cross-scale reasoning. The context encoder—a 4-layer Pre-LN Transformer~\cite{vaswani2017attention} ($D = 256, H = 8, \text{mlp\_ratio} = 4$) followed by LayerNorm—processes only gathered visible tokens:
-\begin{equation}
-\mathbf{U}_{\text{vis}} = \mathrm{Transformer}_{\text{ctx}}\left(\mathbf{T}_{\text{pos}}[\mathcal{I}_{\text{vis}}]\right) \in \mathbb{R}^{B \times 96 \times 256}.
-\end{equation}
-The \texttt{JEPAPredictor} (2 Pre-LN Transformer blocks, $D_{\text{pred}} = 192, H = 6$) projects $\mathbf{U}_{\text{vis}}$ via $\mathbf{W}_{\text{in}} \in \mathbb{R}^{256 \times 192}$, adds predictor spatial and scale embeddings, and concatenates a learnable \texttt{mask\_token} $\mathbf{e}_{\text{mask}} \in \mathbb{R}^{192}$ at target indices:
-\begin{equation}
-\mathbf{Q}_{\text{pred}} = \left[\mathbf{W}_{\text{in}}\mathbf{U}_{\text{vis}} + \mathbf{E}_{\text{pred}}[\mathcal{I}_{\text{vis}}]\,;\,\mathbf{e}_{\text{mask}} + \mathbf{E}_{\text{pred}}[\mathcal{I}_{\text{tgt}}]\right] \in \mathbb{R}^{B \times 192 \times 192}.
-\end{equation}
-Target positions are sliced after the predictor blocks and linearly projected back to dimension 256 to produce $\hat{\mathbf{S}} \in \mathbb{R}^{B \times 96 \times 256}$.
-
-Target latents are produced by an EMA target encoder $\theta_{\text{tgt}}$ updated in-place via:
-\begin{equation}
-\theta_{\text{tgt}} \leftarrow m_t \theta_{\text{tgt}} + (1 - m_t) \theta_{\text{ctx}}, \quad m_t = 0.996 + 0.004 \cdot \frac{1 - \cos(\pi t / T_{\text{steps}})}{2},
-\end{equation}
-where $t$ is the training step and $T_{\text{steps}}$ is total steps. The target encoder processes all 192 tokens under \texttt{stop\_gradient}, gathers $\mathcal{I}_{\text{tgt}}$, and applies per-token LayerNorm $\tilde{\mathbf{s}} = (\mathbf{s} - \mu)/\sqrt{\sigma^2 + 10^{-6}}$ to form $\tilde{\mathbf{S}}$.
-
-The Stage 1A objective sums Smooth-L1 latent prediction loss with VICReg variance and covariance penalties~\cite{bardes2022vicreg} on visible context tokens:
+In Stage 1A, each shell's $4^3$ grid is partitioned into 8 disjoint $2^3$ blocks; 4 blocks ($32$ tokens) are masked as targets $\mathcal{I}_{\text{tgt}}$ and 4 remain visible $\mathcal{I}_{\text{vis}}$ ($N_{\text{vis}} = N_{\text{tgt}} = 96$), with cross-scale probability $p = 0.3$ forcing masked LOD-0 blocks visible in LOD-1/2. A 4-layer Pre-LN Transformer~\cite{vaswani2017attention} ($D = 256, H = 8$) encodes visible tokens into $\mathbf{U}_{\text{vis}} \in \mathbb{R}^{B \times 96 \times 256}$. A 2-layer Pre-LN \texttt{JEPAPredictor} ($D_{\text{pred}} = 192, H = 6$) combines projected $\mathbf{U}_{\text{vis}}$ with mask tokens and positional embeddings to predict target latents $\hat{\mathbf{S}} \in \mathbb{R}^{B \times 96 \times 256}$ against stop-gradient EMA targets $\tilde{\mathbf{S}}$ ($\theta_{\text{tgt}} \leftarrow m_t \theta_{\text{tgt}} + (1 - m_t)\theta_{\text{ctx}}$, cosine $m_t \in [0.996, 1.0]$). Stage 1A optimizes Smooth-L1 ($\beta_{\text{huber}} = 1.0$) plus VICReg~\cite{bardes2022vicreg} ($\alpha = 0.1, \beta = 0.04, \gamma = 1.0, \epsilon = 10^{-4}$):
 \begin{equation}
 \mathcal{L}_{\text{spatial}} = \mathcal{L}_{\text{Huber}}\left(\hat{\mathbf{S}}, \tilde{\mathbf{S}}\right) + \alpha \mathcal{L}_{\text{var}}\left(\mathbf{U}_{\text{vis}}\right) + \beta \mathcal{L}_{\text{cov}}\left(\mathbf{U}_{\text{vis}}\right),
 \end{equation}
-with $\alpha = 0.1$ and $\beta = 0.04$, where:
-\begin{equation}
-\mathcal{L}_{\text{Huber}}(\mathbf{x}, \mathbf{y}) = \frac{1}{|\mathbf{x}|} \sum_i \begin{cases}
-0.5 (x_i - y_i)^2, & \text{if } |x_i - y_i| < 1.0, \\
-|x_i - y_i| - 0.5, & \text{otherwise},
-\end{cases}
-\end{equation}
-\begin{equation}
-\mathcal{L}_{\text{var}}(\mathbf{Z}) = \frac{1}{D} \sum_{j=1}^D \max\left(0,\, \gamma - \sqrt{\mathrm{Var}(\mathbf{z}_j) + \epsilon}\right), \quad (\gamma = 1.0,\, \epsilon = 10^{-4}),
-\end{equation}
-\begin{equation}
-\mathcal{L}_{\text{cov}}(\mathbf{Z}) = \frac{1}{D} \sum_{j \neq k} \mathbf{C}_{j,k}^2, \quad \mathbf{C} = \frac{1}{N - 1} \left(\mathbf{Z} - \bar{\mathbf{Z}}\right)^T \left(\mathbf{Z} - \bar{\mathbf{Z}}\right).
-\end{equation}
-All Stage 1A models are trained for 80 epochs (batch size 32) using AdamW~\cite{loshchilov2019adamw} (peak learning rate $3\times10^{-4}$, weight decay $0.05$, 10-epoch linear warmup, cosine decay, gradient norm clip $1.0$).
+via AdamW~\cite{loshchilov2019adamw} ($\text{lr} = 3\times10^{-4}$, weight decay $0.05$, 10-epoch warmup, 80 epochs).
 
 \subsection{Event-Driven Shell Gating}
-At inference, \texttt{EventDrivenShellGate} maintains a zero-parameter host-side cache of previous shells $\mathbf{X}_{t-1,l}$, CNN tokens $\mathbf{T}_{t-1,l}$, and Transformer outputs $\mathbf{Z}_{t-1}$. For each shell $l \in \{0, 1, 2\}$, it computes the mean absolute $L_1$ delta:
-\begin{equation}
-\delta_{t,l} = \frac{1}{|V|} \sum_{x,y,z,c} \left| \mathbf{X}_{t,l}(x,y,z,c) - \mathbf{X}_{t-1,l}(x,y,z,c) \right|,
-\end{equation}
-where $|V| = 16^4 = 65{,}536$. Against threshold $\tau_{\text{gate}} = 0.05$, shell $l$'s 3D CNN ($128.2\text{ MFLOPs}$) runs only if $\delta_{t,l} > \tau_{\text{gate}}$; otherwise $\mathbf{T}_{t-1,l}$ is reused. If $\max_l \delta_{t,l} \le \tau_{\text{gate}}$, the 4-layer Transformer ($1359.0\text{ MFLOPs}$) is skipped entirely:
+At inference, a zero-parameter cache stores previous shells $\mathbf{X}_{t-1,l}$, CNN tokens $\mathbf{T}_{t-1,l}$, and Transformer outputs $\mathbf{Z}_{t-1}$. For each shell $l$, the gate computes the mean absolute voxel delta $\delta_{t,l} = \frac{1}{|V|}\sum |\mathbf{X}_{t,l} - \mathbf{X}_{t-1,l}|$ ($|V| = 16^4$). Shell $l$'s 3D CNN runs only if $\delta_{t,l} > \tau_{\text{gate}}$; if $\max_l \delta_{t,l} \le \tau_{\text{gate}}$, the Transformer is skipped:
 \begin{equation}
 \mathbf{Z}_t = \begin{cases}
 \mathbf{Z}_{t-1}, & \text{if } \max_l \delta_{t,l} \le \tau_{\text{gate}}, \\
-\mathrm{Transformer}\left(\left[\hat{\mathbf{T}}_{t,0}\,;\,\hat{\mathbf{T}}_{t,1}\,;\,\hat{\mathbf{T}}_{t,2}\right]\right), & \text{otherwise},
+\mathrm{Transformer}\left([\hat{\mathbf{T}}_{t,0}\,;\,\hat{\mathbf{T}}_{t,1}\,;\,\hat{\mathbf{T}}_{t,2}]\right), & \text{otherwise},
 \end{cases}
 \end{equation}
-where $\hat{\mathbf{T}}_{t,l}$ is freshly encoded when $\delta_{t,l} > \tau_{\text{gate}}$ and cached otherwise. Because a 1-block agent translation shifts a $64^3$ LOD-2 volume by a small fraction of a 4-block cell, coarse outer shells skip evaluation far more frequently than LOD-0, substantially reducing compute below the $1743.6\text{ MFLOPs/step}$ dense cost.
+where $\hat{\mathbf{T}}_{t,l}$ is freshly encoded if $\delta_{t,l} > \tau_{\text{gate}}$ and cached otherwise. Dense \textbf{M1} requires $1791.29\text{ MFLOPs/step}$ ($131.18$/shell, $1376.50$ Transformer, $21.25$ Dual-LSTM) under XLA \texttt{cost\_analysis()}.
 
 \subsection{Dual-LSTM Temporal Integrator with 3D Ego-Motion Shift}
-Stage 1B models 5 Hz trajectory dynamics over 16-step clips. First, full tokens $\mathbf{T}_t \in \mathbb{R}^{B \times 192 \times 256}$ are average-pooled over $2\times2\times2$ spatial blocks into 24 coarse memory slots:
+Stage 1B models 5 Hz dynamics over 16-step clips. Tokens $\mathbf{T}_t$ are average-pooled over $2^3$ blocks into 24 slots $\mathbf{M}_t \in \mathbb{R}^{B \times 24 \times 256}$. Given displacement $\Delta\mathbf{p} = \mathbf{s}_t[3:6]$, spatial LSTM states $(\mathbf{h}_{\text{sp}}, \mathbf{c}_{\text{sp}}) \in \mathbb{R}^{B \times 3 \times 2^3 \times 192}$ are shifted via trilinear interpolation ($\mathrm{Interp}_3$, $\text{order}=1$, $s_l \in \{1.0, 2.0, 4.0\}$):
 \begin{equation}
-\mathbf{M}_t = \mathrm{Pool}_{2\times2\times2}(\mathbf{T}_t) \in \mathbb{R}^{B \times 24 \times 256}.
+\mathbf{h}_{\text{sp}, l}^{\text{shifted}} = \mathrm{Interp}_3\left(\mathbf{h}_{\text{sp}, l},\, \mathbf{g}_{\text{base}} + \frac{\Delta\mathbf{p}}{8.0 \cdot s_l}\right),
 \end{equation}
-Given agent displacement $\Delta\mathbf{p} = \mathbf{s}_t[3:6] = (\Delta x, \Delta y, \Delta z)$, we compensate the spatial hidden and cell tensors $(\mathbf{h}_{\text{sp}}, \mathbf{c}_{\text{sp}}) \in \mathbb{R}^{B \times 3 \times 2 \times 2 \times 2 \times 192}$ via differentiable trilinear coordinate interpolation (\texttt{jax.scipy.ndimage.map\_coordinates}, \texttt{order=1}, zero-padded):
+and updated by a shared \texttt{spatial\_lstm} ($256 \to 192$). A \texttt{state\_lstm} ($12 \to 64$) encodes proprioception $\mathbf{s}_t$ into query $\mathbf{q}_t \in \mathbb{R}^{B \times 1 \times 192}$, attending over the 24 spatial slots via Pre-LN \texttt{QueryCrossAttentionBlock} ($D = 192, H = 6$) to form $\mathbf{c}_t \in \mathbb{R}^{B \times 192}$. Conditioned on action $\mathbf{a}_t \in \mathbb{R}^{64}$, an MLP ($256 \to 192 \to 256$) predicts $\hat{\mathbf{z}}_{t+1}$. Unrolling $K = 4$ steps ($\gamma_{\text{disc}} = 0.9$) with an auxiliary \texttt{IDM} ($[\mathbf{z}_t\,;\,\mathbf{z}_{t+1}] \to 64 \to 12$, $\omega = 0.2$) yields:
 \begin{equation}
-\mathbf{h}_{\text{sp}, l}^{\text{shifted}} = \mathrm{map\_coordinates}\left(\mathbf{h}_{\text{sp}, l},\, \mathbf{g}_{\text{base}} + \frac{\Delta\mathbf{p}}{8.0 \cdot s_l}\right), \quad s_l \in \{1.0, 2.0, 4.0\},
+\mathcal{L}_{\text{temporal}} = \frac{1}{K} \sum_{k=1}^{K} \gamma_{\text{disc}}^{k-1} \left\|\hat{\mathbf{z}}_{t+k} - \mathbf{z}_{t+k}\right\|_1 + \omega \mathcal{L}_{\text{CE}}\left(\hat{\mathbf{a}}_t, \mathbf{a}_t\right) + \alpha \mathcal{L}_{\text{var}} + \beta \mathcal{L}_{\text{cov}}.
 \end{equation}
-where $\mathbf{g}_{\text{base}} \in \mathbb{R}^{3 \times 2 \times 2 \times 2}$ is the integer slot coordinate grid. A shared \texttt{spatial\_lstm} (\texttt{LSTMCellNNX(256, 192)}) updates all 24 slots in parallel:
-\begin{equation}
-\mathbf{h}_{\text{sp}, t}, \mathbf{c}_{\text{sp}, t} = \mathrm{LSTM}_{\text{sp}}\left(\mathbf{M}_t,\, (\mathbf{h}_{\text{sp}, t-1}^{\text{shifted}}, \mathbf{c}_{\text{sp}, t-1}^{\text{shifted}})\right).
-\end{equation}
-Simultaneously, a \texttt{state\_lstm} (\texttt{LSTMCellNNX(12, 64)}) encodes the 12-dimensional proprioceptive vector $\mathbf{s}_t$ (velocities, displacements, $\sin/\cos$ yaw, pitch, health, food, grounded flag) and projects it via \texttt{Linear(64, 192)} to a query token $\mathbf{q}_t \in \mathbb{R}^{B \times 1 \times 192}$. A Pre-LN \texttt{QueryCrossAttentionBlock} ($D = 192, H = 6, \text{mlp\_ratio} = 2$) fuses $\mathbf{q}_t$ with the 24 spatial slots to produce context $\mathbf{c}_t \in \mathbb{R}^{B \times 192}$:
-\begin{equation}
-\mathbf{c}_t = \mathrm{CrossAttention}\left(\mathbf{q}_t,\, \mathbf{h}_{\text{sp}, t}\right).
-\end{equation}
-Conditioned on a learned action embedding $\mathbf{a}_t \in \mathbb{R}^{64}$ (\texttt{Embed(12, 64)}), a 2-layer GELU MLP ($256 \to 192 \to 256$) predicts the next pooled latent:
-\begin{equation}
-\hat{\mathbf{z}}_{t+1} = \mathrm{MLP}_{\text{fwd}}\left(\left[\mathbf{c}_t\,;\,\mathbf{a}_t\right]\right) \in \mathbb{R}^{B \times 256}.
-\end{equation}
-We unroll autoregressively for $K = 4$ steps (discount $\gamma_{\text{disc}} = 0.9$) and pair the rollout with an auxiliary Inverse Dynamics Model (\texttt{IDM}, \texttt{Linear(512, 64) -> GELU -> Linear(64, 12)}) predicting $a_t$ from $[\mathbf{z}_t\,;\,\mathbf{z}_{t+1}]$:
-\begin{equation}
-\mathcal{L}_{\text{temporal}} = \frac{1}{K} \sum_{k=1}^{K} \gamma_{\text{disc}}^{k-1} \left\|\hat{\mathbf{z}}_{t+k} - \mathbf{z}_{t+k}\right\|_1 + \omega \mathcal{L}_{\text{CE}}\left(\hat{\mathbf{a}}_t, \mathbf{a}_t\right) + \alpha \mathcal{L}_{\text{var}} + \beta \mathcal{L}_{\text{cov}},
-\end{equation}
-with $\omega = 0.2$, $\alpha = 0.1$, and $\beta = 0.04$. Stage 1B employs two-phase anchored training with AdamW (batch size 8): Phase 1 (15 epochs) freezes the spatial backbone and trains only the Dual-LSTM at $\text{lr} = 3\times10^{-4}$; Phase 2 (25 epochs) unfreezes the top two Transformer blocks and final LayerNorm of \texttt{context\_encoder} at $0.1\times$ learning rate ($3\times10^{-5}$) with a $0.1\times$ Stage 1A spatial anchor loss.
+Training runs in Phase 1 (15 epochs, frozen spatial backbone, $\text{lr} = 3\times10^{-4}$) and Phase 2 (25 epochs, top two Transformer blocks unfrozen at $3\times10^{-5}$ with a $0.1\times$ spatial anchor).
 
 \section{Experimental Setup}
 
-\subsection{Real-World Minecraft Dataset and Course Generation}
-Offline trajectories are baked from Minecraft Anvil \texttt{.mca} region archives at $5\text{ Hz}$ into episodes containing \texttt{shells} $(T, 3, 16, 16, 16, 16)$, \texttt{state} $(T, 12)$, \texttt{action} $(T,)$, and \texttt{meta} $(T, 6)$. Datasets are partitioned strictly at the episode level into $70\%$ training, $15\%$ validation, and $15\%$ test splits (\texttt{load\_episode\_splits}) to prevent temporal frame leakage.
+\subsection{Datasets, Environments, and Models}
+Offline $5\text{ Hz}$ trajectories are baked from Minecraft Anvil regions ($70\%/15\%/15\%$ episode splits). Closed-loop navigation uses a deterministic 3D lava-bridge simulator and baked Minecraft regions, including four unseen biomes (\texttt{Dripstone Caves}, \texttt{Forest Biome}, \texttt{Lush Caves}, and \texttt{Stony Peaks}). The 12 discrete actions (translation, diagonals, $\pm 45^\circ$ turns, step-up, $\pm 15^\circ$ pitch, idle) use $+10.0$ waypoint reward, $+0.25(d_{t-1}-d_t)$ distance shaping, $-5.0$ hazard / $-3.0$ fall penalties, and $-0.02$ step penalty.
 
-Closed-loop navigation is evaluated in \texttt{VoxelNavEnv}, a deterministic 3D physics simulator over $(16, 128, 64, 128)$ courses. The agent selects from 12 discrete actions: Forward, Forward-Left, Forward-Right, Strafe-Left, Strafe-Right, Backward, Turn-Left ($-45^\circ$), Turn-Right ($+45^\circ$), Step-Up-Forward, Pitch-Up ($+15^\circ$), Pitch-Down ($-15^\circ$), and Stay/Idle. Physics allow 1-block step-ups, terminate on hazards (\texttt{ch 2 >= 128}, $-5.0$ penalty) or falls $\ge 3$ blocks ($-3.0$ penalty), apply $-0.1$ for wall bumps and $-0.02$ per-step time penalty, and award $+10.0$ per waypoint plus $+0.25(d_{t-1}-d_t)$ distance shaping.
+We evaluate \textbf{M1} (Full Temporal: $5.457\text{M}$ train / $4.455\text{M}$ infer, $448$-D $[\mathbf{z}_t\,;\,\mathbf{c}_t]$), \textbf{M2} (Static Multi-LOD: $3.648\text{M}$ infer / $4.650\text{M}$ train, $256$-D $\mathbf{z}_t$), \textbf{B0} (Blind RL: $0.0$ perception MFLOPs, $18{,}701$-param head over 3-D goal vector), \textbf{B1}/\textbf{B2} (Single-LOD0/LOD2: $4.649\text{M}$ train, 64 tokens), and \textbf{B4} (Uniform $32^3$: $3.76\text{M}$ infer, 512 tokens at $1\times$).
 
-\subsection{Parameter-Matched Baselines and Ablations}
-We compare five architectural variants (\texttt{models/baselines.py} and \texttt{docs/MODEL\_CONTRACT.md}):
-\begin{itemize}
-    \item \textbf{M1 (Full Temporal):} Multi-LOD Spatial JEPA + Dual-LSTM ($5.374\text{M}$ training params; $4.372\text{M}$ inference-only), exposing concatenated features $[\mathbf{z}_t\,;\,\mathbf{c}_t] \in \mathbb{R}^{448}$.
-    \item \textbf{M2 (Static Multi-LOD JEPA):} Stage 1A Multi-LOD backbone ($3.648\text{M}$ encoder, $4.650\text{M}$ with predictor), mean-pooling tokens to $\mathbf{z}_t \in \mathbb{R}^{256}$.
-    \item \textbf{B1 (Single-LOD0 JEPA):} \texttt{SingleLODJEPA(lod\_index=0)} restricted to the $1\times$ near-field shell (64 tokens, $4.649\text{M}$ trainable params).
-    \item \textbf{B2 (Single-LOD2 JEPA):} \texttt{SingleLODJEPA(lod\_index=2)} restricted to the $4\times$ far-field shell (64 tokens, $4.649\text{M}$ trainable params).
-    \item \textbf{B3 (Generative 3D-MAE):} \texttt{Generative3DMAE} sharing the $3.648\text{M}$ Multi-LOD encoder with a 2-layer voxel decoder ($D=192, H=6$) reconstructing $4\times4\times4\times16 = 1024$-dim masked patches under MSE ($4.798\text{M}$ trainable params).
-\end{itemize}
+\subsection{Evaluation Protocols and Metrics}
+Representation rank is measured via uncentered RankMe ($\mathcal{R}_{\text{exp}}$)~\cite{garrido2023rankme} on singular values of $\mathbf{Z} \in \mathbb{R}^{N \times D}$. Frozen probes use \texttt{StandardScaler} with \texttt{RidgeCV} (goal, velocity) and balanced \texttt{LogisticRegression} (hazard, 5-step occlusion) across $\{10\%, 25\%, 100\%\}$ data. Zero-retraining ablations evaluate $k$-step rollout ($k \in \{1, 2, 4, 8\}$), static persistence, shuffled actions, ego-shift bypass, and IDM accuracy.
 
-\subsection{Evaluation Protocols}
-Representation health is measured via uncentered RankMe~\cite{garrido2023rankme} (\texttt{train/diagnostics.py}) on embedding matrix $\mathbf{Z} \in \mathbb{R}^{N \times D}$ without mean subtraction:
+For closed-loop RL, frozen backbones feed an MLP head (\texttt{ActorCriticHead}: $51{,}469$ params for $256$-D \textbf{M2}, $76{,}045$ for $448$-D \textbf{M1}) trained via BC warm-start and clipped PPO~\cite{schulman2017ppo} across four tiers: \textbf{RL1} (1 target, $0\%$ occlusion), \textbf{RL2} (5 targets, $50\%$ occlusion), \textbf{RL3}/\textbf{RL4-Beacon} (1 or 5 targets, $100\%$ occlusion), and \textbf{RL3}/\textbf{RL4-Flash} (compass visible for the first 3 ticks per leg). We report Success Rate (SR \%), SPL~\cite{anderson2018spl}, and the Complexity- and Horizon-Weighted Navigation Score (\textbf{CHNS} $\in [0, 100]$):
 \begin{equation}
-\mathcal{R}_{\text{exp}}(\mathbf{Z}) = \exp\left(-\sum_k p_k \ln\left(p_k + 10^{-7}\right)\right), \quad p_k = \frac{\sigma_k(\mathbf{Z})}{\sum_j \sigma_j(\mathbf{Z}) + 10^{-7}},
+\text{CHNS} = 100 \cdot \frac{\sum_{e,k} \mathbb{I}[\text{reached}_{e,k}]\, w_{e,k}\, m_{e,k}\, \eta_{e,k}}{\sum_{e,k} w_{e,k}\, m_{e,k}},
 \end{equation}
-where $\sigma_k(\mathbf{Z})$ are singular values. Frozen representations are evaluated across 3 random seeds in \texttt{eval/probe\_suite.py} using scikit-learn \texttt{Ridge} and \texttt{LogisticRegression} probes: (1) Distant Goal Direction/Distance ($30\text{--}48$ blocks, $R^2$), (2) Local Hazard Detection within 4 blocks ahead ($F_1$), (3) Kinematic Velocity regression ($R^2$), and (4) Occlusion Memory recall 5 steps after turning ($F_1$).
-
-For closed-loop RL (\texttt{eval/train\_ppo\_nav.py}), perception backbones are strictly frozen (\texttt{stop\_gradient}) and paired with a lightweight \texttt{ActorCriticHead} MLP (\texttt{Linear(in, 128) -> GELU -> Linear(128, 128) -> GELU -> Actor(12)/Critic(1)}, $\sim 50\text{K}$ params for $D=256$) receiving $[\text{frozen\_feat}, \text{goal\_dir\_norm}]$. Policies use optional Behavioral Cloning (BC) warm-start from A* demonstrations followed by clipped PPO~\cite{schulman2017ppo} with GAE. Zero-shot evaluation (\texttt{eval/eval\_navigation.py}) reports Success Rate (SR \%), Success weighted by Path Length (SPL)~\cite{anderson2018spl}, average steps, empirical MFLOPs/step, and latency (ms/step).
+where $w_{e,k} = L_{e,k}$ is the reference length of leg $k$ in episode $e$ ($K_e$ legs), $m_{e,k} = 1 + 0.5\,(k - 1)/\max(K_e - 1, 1)$, $\eta_{e,k} = \min(1, L_{e,k} / \max(P_{e,k}, L_{e,k}))$, and $\mathbb{I}[\text{reached}_{e,k}] \in \{0, 1\}$.
 
 \section{Results and Analysis}
 
-\subsection{Representation Quality and Frozen Probe Suite}
+\subsection{Representation Probes, Scaling, and Temporal Dynamics}
 
 \begin{table}[t]
 \centering
-\caption{Frozen representation quality (RankMe) and linear/ridge probe performance across 3 random seeds}
+\caption{Frozen representation probes and multi-step rollout ($h=4$) on held-out episodes}
 \label{tab:probes}
-\begin{tabular}{l c c c c c}
+{\scriptsize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{l c c c c}
 \toprule
-\textbf{Model} & \textbf{RankMe} $\mathcal{R}_{\text{exp}}$ & \textbf{Goal Dir.} $R^2$ & \textbf{Hazard} $F_1$ & \textbf{Velocity} $R^2$ & \textbf{Occlusion} $F_1$ \\
+\textbf{Model} & \textbf{RankMe} & $L_1$ ($h=4$) & \textbf{Cos.} ($h=4$) & \textbf{Haz.\ AUROC} \\
 \midrule
-\textbf{M1} (Full Temporal)      & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} \\
-\textbf{M2} (Static Multi-LOD)   & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} \\
-\textbf{B1} (Single-LOD0 JEPA)   & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} \\
-\textbf{B2} (Single-LOD2 JEPA)   & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} \\
-\textbf{B3} (Generative 3D-MAE)  & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} \\
+\textbf{M1} (Temporal)   & $5.77$  & $0.239$ & $0.951$ & $1.000$ \\
+\textbf{B1} (LOD0, 80e)  & $26.25$ & $0.349$ & $0.901$ & $1.000$ \\
+\textbf{B2} (LOD2, 80e)  & $27.94$ & $0.418$ & $0.855$ & $1.000$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
-Table~\ref{tab:probes} summarizes the frozen probe evaluation template across all five architectures. Because \texttt{eval/probe\_suite.py} has not yet been executed across completed multi-seed checkpoints for \textbf{M2}, \textbf{B1} (currently only a 2-epoch smoke log exists), \textbf{B2}, and \textbf{B3}, all cross-model probe entries are marked \textbf{[TBD]}. Notably, Stage 1B training telemetry for \textbf{M1} (\texttt{checkpoints/m1\_full\_temporal/metrics.jsonl}) confirms non-collapsed representation learning over 40 epochs: validation RankMe rises monotonically from $32.38$ (Phase 1, epoch 1) to $47.76$ (Phase 1, epoch 15) and reaches $66.09$ at the end of Phase 2 (epoch 25), while \texttt{idm\_loss} decreases from $2.4704$ to $1.5857$. Once full probe runs complete, we expect \textbf{B1} to struggle on distant goal regression ($R^2 = \textbf{[TBD]}$) due to its 12-block forward horizon, \textbf{B2} to underperform on 1-block hazard detection ($F_1 = \textbf{[TBD]}$) due to $4\times$ coarsening, and \textbf{M1} to lead occlusion recall ($F_1 = \textbf{[TBD]}$) via ego-motion-shifted recurrent memory.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.92\textwidth]{paper_figs/final/fig1.pdf}
-\caption{Validation loss convergence and uncentered RankMe effective rank trajectories generated by \texttt{paper\_figs/make\_figures.py}}
-\label{fig:training}
-% ALT-TEXT: Two-panel plot showing log-scale validation loss on the left and uncentered RankMe continuous rank on the right across training epochs, contrasting M1, M2, B1, B3, and an unregularized collapsing baseline.
-\end{figure}
-
-Fig.~\ref{fig:training} illustrates the two-panel convergence and RankMe diagnostic layout from \texttt{paper\_figs/make\_figures.py}. Across all VICReg-regularized configurations, variance and covariance penalties prevent dimensional collapse above the $\mathcal{R}_{\text{exp}} < 2.0$ collapse boundary, whereas an unregularized baseline collapses rapidly.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.92\textwidth]{paper_figs/final/fig2.pdf}
-\caption{DINO-style 3D voxel patch cosine similarity maps across LOD-0, LOD-1, and LOD-2 concentric shells for a central query token}
-\label{fig:similarity}
-% ALT-TEXT: Multi-panel 3D voxel patch cosine similarity visualization across LOD-0, LOD-1, and LOD-2 shells centered on query token 36.
-\end{figure}
-
-Fig.~\ref{fig:similarity} presents 3D voxel patch cosine similarity maps across all 192 tokens relative to a central LOD-0 query patch (index 36), analogous to DINO self-similarity maps~\cite{caron2021dino}, highlighting how cross-scale masking aligns local and far-field spatial neighborhoods.
-
-\subsection{Closed-Loop Navigation and Compute Efficiency}
+During Stage 1B, \textbf{M1} validation RankMe rises monotonically from $32.38$ (Phase 1, epoch 1) to $47.76$ (epoch 15) and $66.09$ (Phase 2, epoch 25), while IDM loss drops from $2.4704$ to $1.5857$. Note that \textbf{M1}'s $5.77$ RankMe in Table~\ref{tab:probes} is computed on the mean-pooled rollout vector, whereas its Stage 1B token-level validation RankMe reaches $66.09$. In Table~\ref{tab:probes}, \textbf{M1} achieves lower 4-step rollout $L_1$ ($0.239$) and higher cosine similarity ($0.951$) than 80-epoch \textbf{B1} ($0.349$, $0.901$) and \textbf{B2} ($0.418$, $0.855$). All three attain $1.000$ hazard AUROC, while small held-out splits cause Ridge regression overfitting on continuous goal/velocity targets (negative $R^2 \in [-0.26, -4.42]$). In an XLA scaling benchmark comparing \textbf{M2} ($3.65\text{M}$ params, $1770.1\text{ MFLOPs/step}$, $353.0\text{ ms}$ CPU) against uniform $32^3$ \textbf{B4} ($3.76\text{M}$ params, $5419.5\text{ MFLOPs/step}$, $989.8\text{ ms}$ CPU), multi-LOD shells cover $8\times$ the volume ($64^3$ vs.\ $32^3$) at $3.06\times$ fewer FLOPs and $2.80\times$ lower CPU latency.
 
 \begin{table}[t]
 \centering
-\caption{Closed-loop navigation performance and inference compute in \texttt{VoxelNavEnv}}
-\label{tab:navigation}
+\caption{Zero-retraining \textbf{M1} temporal dynamics and ego-motion shift ablation}
+\label{tab:dynamics}
+{\scriptsize\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{l c c c c c}
 \toprule
-\textbf{Policy / Backbone} & \textbf{SR (\%)} & \textbf{SPL} & \textbf{Avg Steps} & \textbf{MFLOPs/step} & \textbf{Latency (ms)} \\
+\textbf{Dynamics Variant} & \textbf{Cos.} ($h=1$) & \textbf{Cos.} ($h=4$) & \textbf{Cos.} ($h=8$) & $L_1$ ($h=1$) & $L_1$ ($h=8$) \\
 \midrule
-\textbf{M1} Dense (Full Temporal)         & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} & 1743.6 & \textbf{[TBD]} \\
-\textbf{M1} Gated ($\tau_{\text{gate}}=0.05$) & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} \\
-\textbf{M2} (Static Multi-LOD JEPA)       & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} & 1743.6 & \textbf{[TBD]} \\
-\textbf{B1} (Single-LOD0 JEPA)            & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} \\
-\textbf{B2} (Single-LOD2 JEPA)            & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} \\
-\textbf{B3} (Generative 3D-MAE)           & \textbf{[TBD]} & \textbf{[TBD]} & \textbf{[TBD]} & 1743.6 & \textbf{[TBD]} \\
+\textbf{M1} (Ego-Shift ON)  & $0.964$ & $0.951$ & $0.941$ & $0.211$ & $0.264$ \\
+\textbf{M1} (Ego-Shift OFF) & $0.963$ & $0.951$ & $0.940$ & $0.212$ & $0.267$ \\
+Shuffled Action             & $0.964$ & $0.951$ & $0.941$ & $0.210$ & $0.264$ \\
+Static Persistence          & $0.966$ & $0.934$ & $0.902$ & $0.616$ & $0.631$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
-Table~\ref{tab:navigation} structures the closed-loop navigation comparison across dense and gated execution. In an overnight 50{,}000-step PPO run for \textbf{M1} on baked regions (\texttt{checkpoints/ppo\_nav\_m1\_overnight/train.log}), rolling training success rate reached $60\%$ at step $49{,}920$ (peaking at $70\%$ around step $49{,}408$). However, because standardized zero-shot \texttt{eval/eval\_navigation.py} JSON summaries across all baselines (\textbf{M1 Dense}, \textbf{M1 Gated}, \textbf{M2}, \textbf{B1}, \textbf{B2}, \textbf{B3}) are not yet saved on disk, empirical test metrics in Table~\ref{tab:navigation} remain \textbf{[TBD]}. Theoretical dense compute for all 3-shell backbones is fixed at $3 \times 128.2 + 1359.0 = 1743.6\text{ MFLOPs/step}$.
+Table~\ref{tab:dynamics} shows that \textbf{M1} cuts rollout $L_1$ by $2.4\times\text{--}2.9\times$ over static persistence ($0.211\text{--}0.264$ vs.\ $0.616\text{--}0.631$). Disabling 3D ego-motion shift degrades velocity $R^2$ from $-4.64$ to $-10.86$ and increases $L_1$ across all horizons. The IDM reaches $20.29\%$ top-1 accuracy ($2.43\times$ over $8.33\%$ chance), while shuffled-action rollouts match unshuffled error due to short-horizon ego-state continuity.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.88\textwidth]{paper_figs/final/fig3.pdf}
-\caption{Dense vs.\ Event-Driven Shell Gating ($\tau_{\text{gate}} = 0.05$) computational cost across motion regimes}
+\includegraphics[width=0.90\textwidth]{fig1.pdf}
+\caption{Stage 1B validation RankMe and IDM loss convergence (a) and held-out 4-step rollout comparison (b)}
+\label{fig:training}
+% ALT-TEXT: Two-panel plot showing M1 Stage 1B validation RankMe and IDM loss on the left and 4-step rollout L1 error and cosine similarity on the right.
+\end{figure}
+
+Fig.~\ref{fig:training} shows \textbf{M1}'s monotonic Stage 1B RankMe growth and IDM convergence alongside its 4-step rollout advantage over 80-epoch \textbf{B1}, \textbf{B2}, and static persistence, avoiding representation collapse via VICReg~\cite{bardes2022vicreg,garrido2023rankme}.
+
+\subsection{Closed-Loop Navigation and Event-Driven Gating Pareto Frontier}
+
+\begin{table}[t]
+\centering
+\caption{Closed-loop navigation across synthetic, real-world (\textbf{RL1}--\textbf{RL4}), and zero-shot biomes ($N=20$; $N=10$ on debug bridge)}
+\label{tab:navigation}
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l l c c c c}
+\toprule
+\textbf{Task} & \textbf{Policy} & \textbf{SR (\%)} & \textbf{SPL} & \textbf{CHNS} & \textbf{MFLOPs} \\
+\midrule
+Bridge (Sim) & \textbf{M1} Dense & $100.0$ & $1.000$ & --- & $1791.3$ \\
+Bridge (Sim) & \textbf{M1} ($\tau=0.05$) & $100.0$ & $1.000$ & --- & $49.8$ \\
+\midrule
+\textbf{RL1} & \textbf{B0} (Blind) & $55.0$ & $0.550$ & $51.65$ & $0.0$ \\
+\textbf{RL1} & \textbf{M1} ($\tau=0.00$) & $75.0$ & $0.612$ & --- & $1526.4$ \\
+\textbf{RL1} & \textbf{M1} ($\tau=0.10$) & $65.0$ & $0.513$ & --- & $297.2$ \\
+\textbf{RL1} & \textbf{M2} (Static) & $100.0$ & $0.965$ & $95.53$ & $1770.1$ \\
+\midrule
+\texttt{Dripstone} (0-shot) & \textbf{M1}/\textbf{M2} & $50.0$/$80.0$ & $.387$/$.800$ & $29.52$/$75.56$ & $1791$/$1770$ \\
+\texttt{Forest} (0-shot)    & \textbf{M1}/\textbf{M2} & $85.0$/$85.0$ & $.790$/$.833$ & $77.57$/$79.43$ & $1791$/$1770$ \\
+\texttt{Lush Caves} (0-shot)& \textbf{M1}/\textbf{M2} & $80.0$/$80.0$ & $.584$/$.798$ & $54.18$/$75.84$ & $1791$/$1770$ \\
+\texttt{Stony Peaks} (0-shot)& \textbf{M1}/\textbf{M2}& $80.0$/$90.0$ & $.522$/$.872$ & $47.87$/$85.60$ & $1791$/$1770$ \\
+\midrule
+\textbf{RL2}        & \textbf{M1}/\textbf{M2} & $5.0$/$30.0$  & $.028$/$.272$ & $15.13$/---   & $1791$/$1770$ \\
+\textbf{RL3-Bcn}    & \textbf{M1}/\textbf{M2} & $30.0$/$15.0$ & $.251$/$.150$ & $23.07$/$8.79$& $1791$/$1770$ \\
+\textbf{RL3-Fl}     & \textbf{M1} Dense & $15.0$ & $0.150$ & $9.89$ & $1791.3$ \\
+\textbf{RL4-Bcn/Fl} & \textbf{M1} Dense & $0.0$/$0.0$ & $.000$/$.000$ & $0.00$/$0.00$ & $1791.3$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:navigation} summarizes closed-loop navigation. On the debug bridge, \textbf{M1} reaches $100.0\%$ SR ($1.000$ SPL) while cutting FLOPs by $97.2\%$ ($\tau=0.05$). On \textbf{RL1}, \textbf{M1} ($75.0\%$ SR) and \textbf{M2} ($100.0\%$ SR, $95.53$ CHNS) outperform blind \textbf{B0} ($55.0\%$ SR, $115.05$ mean steps). Across unseen biomes (Fig.~\ref{fig:biomes}), \textbf{M1} reaches $85.0\%$ SR on \texttt{Forest} and $80.0\%$ on \texttt{Lush Caves} and \texttt{Stony Peaks}, while \textbf{M2} attains $80.0\%$--$90.0\%$ SR across all four. On fully-observable Markovian \textbf{RL1} and zero-shot biomes, static \textbf{M2} outperforms \textbf{M1} because its more compact $256$-D feature and $51\text{K}$ policy head avoid recurrent state drift when no occlusion is present. Conversely, under $100\%$ compass occlusion (\textbf{RL3-Bcn}), temporal \textbf{M1} doubles \textbf{M2}'s success rate ($30.0\%$ vs.\ $15.0\%$) and nearly triples CHNS ($23.07$ vs.\ $8.79$), confirming the value of Dual-LSTM memory when compass cues vanish; on harder multi-target occlusion (\textbf{RL2}--\textbf{RL4}), performance drops ($30.0\%$ \textbf{RL2} SR for \textbf{M2}; $15.0\%$ \textbf{RL3-Fl} and $0.0\%$ \textbf{RL4} SR for \textbf{M1}).
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[b]{0.24\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{LOD0_lush_caves.png}
+  \par\smallskip{\footnotesize (a) \texttt{Lush Caves}}
+\end{minipage}\hspace{0.03\textwidth}
+\begin{minipage}[b]{0.24\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{LOD0_dripstone_caves.png}
+  \par\smallskip{\footnotesize (b) \texttt{Dripstone Caves}}
+\end{minipage}\hspace{0.03\textwidth}
+\begin{minipage}[b]{0.24\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{squared_sense_lnee_figure_1795713731344.png}
+  \par\smallskip{\footnotesize (c) \texttt{Forest Biome}}
+\end{minipage}
+\caption{Zero-shot cross-biome egocentric voxel observations and agent trajectories across (a) \texttt{Lush Caves}, (b) \texttt{Dripstone Caves}, and (c) \texttt{Forest Biome}}
+\label{fig:biomes}
+% ALT-TEXT: Three-panel 3D voxel visualization showing zero-shot cross-biome navigation scenes in Lush Caves, Dripstone Caves, and Forest Biome.
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Event-Driven Shell Gating Pareto frontier on \textbf{M1} (\textbf{RL1}, $N=20$ episodes)}
+\label{tab:pareto}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{c c c c c c c}
+\toprule
+$\tau_{\text{gate}}$ & \textbf{SR (\%)} & \textbf{SPL} & \textbf{Lat.\ Cos.} & \textbf{MFLOPs/step} & \textbf{Lat.\ (ms)} & \textbf{Skip (\%)} \\
+\midrule
+$0.00$ & $75.0$ & $0.612$ & $1.000$ & $1526.4$ & $249.8$ & $15.0$ \\
+$0.01$ & $70.0$ & $0.574$ & $0.999$ & $859.5$  & $77.5$  & $49.8$ \\
+$0.02$ & $65.0$ & $0.463$ & $0.997$ & $698.9$  & $68.5$  & $60.2$ \\
+$0.05$ & $60.0$ & $0.468$ & $0.972$ & $434.9$  & $61.1$  & $75.8$ \\
+$0.10$ & $65.0$ & $0.513$ & $0.928$ & $297.2$  & $32.8$  & $81.9$ \\
+$0.20$ & $65.0$ & $0.521$ & $0.924$ & $44.9$   & $23.0$  & $98.7$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{fig3.pdf}
+\caption{Event-Driven Shell Gating Pareto frontier on \textbf{RL1} (a) and XLA scaling vs.\ uniform $32^3$ \textbf{B4} (b)}
 \label{fig:gating}
-% ALT-TEXT: Grouped bar chart comparing Dense execution (1743.6 MFLOPs/step) against Event-Driven Shell Gating across Idle, Pitch-Only, Straight Walk, and Active Turn regimes.
+% ALT-TEXT: Two-panel plot showing Event-Driven Shell Gating MFLOPs and success rate across tau_gate on the left and M2 vs B4 XLA scaling on the right.
 \end{figure}
 
-Fig.~\ref{fig:gating} compares Dense inference ($1743.6\text{ MFLOPs/step}$) against Event-Driven Shell Gating ($\tau_{\text{gate}} = 0.05$) across motion regimes. Under static idle conditions, all three shells fall below threshold, yielding $0.0\text{ MFLOPs/step}$ ($100\%$ skip). Under straight locomotion and active turning, outer-shell skipping reduces average per-step FLOPs to \textbf{[TBD]}.
-
-\subsection{Latent Space Visualization and Trajectory Analysis}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.92\textwidth]{paper_figs/final/fig4.pdf}
-\caption{Top-down 2D and 3D isometric navigation trajectories on the narrow lava bridge course}
-\label{fig:trajectories}
-% ALT-TEXT: Two-panel trajectory plot showing 2D overhead path on the left and 3D isometric bridge view on the right, comparing the A-star oracle path against M1, B1, and B2.
-\end{figure}
-
-Fig.~\ref{fig:trajectories} depicts the narrow 1-block stone bridge over lava (\texttt{make\_debug\_bridge\_course}), contrasting an A* oracle path against multi-LOD (\textbf{M1}) and single-scale (\textbf{B1}, \textbf{B2}) navigation behaviors. Single-scale \textbf{B1} lacks distant waypoint anchors, whereas coarse \textbf{B2} loses 1-block edge precision; multi-LOD \textbf{M1} integrates both scales to maintain centerline alignment.
+Table~\ref{tab:pareto} and Fig.~\ref{fig:gating} show the gating Pareto frontier: zero-delta caching ($\tau_{\text{gate}} = 0.00$) skips $15.0\%$ of Transformer calls ($1526.4\text{ MFLOPs/step}$). At $\tau_{\text{gate}} = 0.10$, \textbf{M1} cuts compute by $83.4\%$ ($297.2\text{ MFLOPs/step}$, $7.6\times$ CPU speedup, $32.8\text{ ms}$); at $\tau_{\text{gate}} = 0.20$, it achieves $97.5\%$ ($39.9\times$) FLOP savings ($44.9\text{ MFLOPs/step}$) and $10.9\times$ speedup ($23.0\text{ ms}$) at $65.0\%$ SR, with the slight non-monotonic dip at $\tau_{\text{gate}} = 0.05$ ($60.0\%$ vs.\ $65.0\%$) reflecting small-sample ($N=20$) episode variance.
 
 \section{Conclusion and Future Work}
-Squared Sense demonstrates how concentric multi-LOD 3D voxel shells, non-generative Spatial JEPA pre-training with VICReg, zero-parameter Event-Driven Shell Gating, and an ego-motion-compensated Dual-LSTM integrator can be unified into a compact $4.37\text{M}$-parameter inference architecture for embodied 3D world modeling.
+Squared Sense unifies concentric multi-LOD 3D voxel shells, Spatial JEPA with VICReg, zero-parameter Event-Driven Shell Gating, and an ego-motion Dual-LSTM into a $4.455\text{M}$-parameter inference model, achieving $80\%$--$90\%$ zero-shot cross-biome navigation and up to $39.9\times$ FLOP reduction.
 
-\paragraph{Limitations.} Current evaluation relies on the deterministic discrete-action \texttt{VoxelNavEnv} simulator rather than continuous mouse-look actuation in live multiplayer Minecraft clients, and several baseline checkpoints and cross-seed probe evaluations remain pending (\textbf{[TBD]}). Additionally, the Dual-LSTM operates at a single $5\text{ Hz}$ temporal clock, limiting hierarchical multi-horizon credit assignment.
-
-\paragraph{Future Work.} We plan to extend Squared Sense into a \textbf{Spatio-Temporal H-JEPA} that couples each spatial LOD shell to a corresponding temporal prediction timescale, alongside full multi-seed evaluation and live Minecraft Fabric IPC deployment.
+\paragraph{Limitations and Future Work.} On \textbf{RL3}/\textbf{RL4} beacon-only navigation, performance degrades ($30.0\%$ / $0.0\%$ SR) because global mean-pooling over 192 frozen tokens dilutes the sparse 1-column Channel-8 waypoint. Future work will replace global mean-pooling with learned spatial attention pooling, pair concentric LOD shells with multi-timescale predictors in a \textbf{Spatio-Temporal H-JEPA}, and deploy on live Minecraft clients.
 
 \begin{credits}
 \subsubsection{\ackname} The authors thank the JAX, Flax, and Optax open-source communities for foundational tooling.

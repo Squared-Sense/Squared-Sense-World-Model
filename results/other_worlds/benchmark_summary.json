@@ -1,0 +1,108 @@
+{
+  "runs": [
+    {
+      "world": "dripstone_caves",
+      "model_type": "m1_full",
+      "task": "rl1",
+      "success_rate_pct": 50.0,
+      "spl": 0.3870168494217982,
+      "chns": 29.517936129886923,
+      "waypoint_completion_pct": 50.0,
+      "mean_targets_reached": 0.5,
+      "hazard_collision_rate_pct": 45.0,
+      "mean_episode_length": 118.25,
+      "total_episodes": 20
+    },
+    {
+      "world": "dripstone_caves",
+      "model_type": "m2_static",
+      "task": "rl1",
+      "success_rate_pct": 80.0,
+      "spl": 0.8,
+      "chns": 75.55555555555556,
+      "waypoint_completion_pct": 80.0,
+      "mean_targets_reached": 0.8,
+      "hazard_collision_rate_pct": 20.0,
+      "mean_episode_length": 41.1,
+      "total_episodes": 20
+    },
+    {
+      "world": "forest_biome",
+      "model_type": "m1_full",
+      "task": "rl1",
+      "success_rate_pct": 85.0,
+      "spl": 0.7901335071629648,
+      "chns": 77.57130161201323,
+      "waypoint_completion_pct": 85.0,
+      "mean_targets_reached": 0.85,
+      "hazard_collision_rate_pct": 15.0,
+      "mean_episode_length": 42.65,
+      "total_episodes": 20
+    },
+    {
+      "world": "forest_biome",
+      "model_type": "m2_static",
+      "task": "rl1",
+      "success_rate_pct": 85.0,
+      "spl": 0.8327864101664477,
+      "chns": 79.42707804026898,
+      "waypoint_completion_pct": 85.0,
+      "mean_targets_reached": 0.85,
+      "hazard_collision_rate_pct": 5.0,
+      "mean_episode_length": 41.55,
+      "total_episodes": 20
+    },
+    {
+      "world": "lush_caves",
+      "model_type": "m1_full",
+      "task": "rl1",
+      "success_rate_pct": 80.0,
+      "spl": 0.583819264182013,
+      "chns": 54.180607558172845,
+      "waypoint_completion_pct": 80.0,
+      "mean_targets_reached": 0.8,
+      "hazard_collision_rate_pct": 15.0,
+      "mean_episode_length": 58.4,
+      "total_episodes": 20
+    },
+    {
+      "world": "lush_caves",
+      "model_type": "m2_static",
+      "task": "rl1",
+      "success_rate_pct": 80.0,
+      "spl": 0.7976858924576365,
+      "chns": 75.83542309322137,
+      "waypoint_completion_pct": 80.0,
+      "mean_targets_reached": 0.8,
+      "hazard_collision_rate_pct": 10.0,
+      "mean_episode_length": 53.95,
+      "total_episodes": 20
+    },
+    {
+      "world": "stony_peaks",
+      "model_type": "m1_full",
+      "task": "rl1",
+      "success_rate_pct": 80.0,
+      "spl": 0.5224382112276358,
+      "chns": 47.87458709721365,
+      "waypoint_completion_pct": 80.0,
+      "mean_targets_reached": 0.8,
+      "hazard_collision_rate_pct": 5.0,
+      "mean_episode_length": 61.4,
+      "total_episodes": 20
+    },
+    {
+      "world": "stony_peaks",
+      "model_type": "m2_static",
+      "task": "rl1",
+      "success_rate_pct": 90.0,
+      "spl": 0.8717711274473074,
+      "chns": 85.60487665986764,
+      "waypoint_completion_pct": 90.0,
+      "mean_targets_reached": 0.9,
+      "hazard_collision_rate_pct": 0.0,
+      "mean_episode_length": 29.9,
+      "total_episodes": 20
+    }
+  ]
+}
