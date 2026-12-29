@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Squared Sense: Multi-LOD 3D Voxel Representation Learning for Embodied World Models</title>
+  <meta name="description" content="Squared Sense — accepted at IRIS 2027 (Springer LNEE). Multi-LOD 3D voxel representation learning, Spatial JEPA with VICReg, and Hybrid Safety Gating." />
+  <meta property="og:title" content="Squared Sense: Multi-LOD 3D Voxel Representation Learning for Embodied World Models" />
+  <meta property="og:description" content="Accepted at IRIS 2027 (Springer LNEE). Paper PDF, DOI, GitHub repository, and benchmark results." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f6f7f8;
+      --border: #d9dce0;
+      --ink: #111418;
+      --muted: #525965;
+      --accent: #111418;
+      --accent-soft: #e9ecef;
+      --highlight: #fff6dc;
+      --highlight-border: #d6a419;
+      --max-w: 920px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    header {
+      padding: 56px 0 36px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .venue-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border: 1px solid var(--ink);
+      background: var(--surface);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 3.3vw, 2.35rem);
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 auto 16px;
+      max-width: 820px;
+    }
+
+    .authors {
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin: 0 0 6px;
+    }
+
+    .affiliation {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0 0 26px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      background: var(--bg);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background: #2b313a;
+    }
+
+    .doi-line {
+      margin-top: 16px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .doi-line a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Key stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 34px 0 8px;
+    }
+
+    .stat-card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px 14px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .stat-lbl {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* Sections */
+    section {
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0 0 14px;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    .abstract {
+      font-size: 0.98rem;
+      text-align: justify;
+      color: #1f242c;
+    }
+
+    figure {
+      margin: 18px 0 6px;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 6px;
+    }
+
+    figcaption {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Results Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 9px 11px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child {
+      text-align: left;
+      font-weight: 600;
+    }
+
+    thead th {
+      background: var(--ink);
+      color: var(--bg);
+      font-weight: 600;
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--surface);
+    }
+
+    tbody tr.pooled {
+      background: var(--highlight);
+      border-top: 2px solid var(--highlight-border);
+      font-weight: 700;
+    }
+
+    .table-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.48;
+      margin-top: 8px;
+    }
+
+    /* Citation block */
+    .cite-box {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 16px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      border: 1px solid var(--ink);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    footer {
+      padding: 28px 0 44px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    @media (max-width: 720px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      header {
+        padding: 40px 0 28px;
+      }
+      .abstract {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="venue-badge">IRIS 2027 &middot; Springer LNEE</div>
+      <h1>Squared Sense: Multi-LOD 3D Voxel Representation Learning for Embodied World Models</h1>
+      <p class="authors">Aryan Mishra &nbsp;&middot;&nbsp; Krishna Sharma</p>
+      <p class="affiliation">Birla Institute of Technology and Science (BITS) Pilani, Pilani, India</p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://doi.org/10.13140/RG.2.2.15922.85446" target="_blank" rel="noopener">
+          Paper (DOI)
+        </a>
+        <a class="btn" href="squared_sense_revised.pdf" target="_blank" rel="noopener">
+          Revised PDF (10 pp.)
+        </a>
+        <a class="btn" href="https://github.com/Squared-Sense/Squared-Sense-World-Model" target="_blank" rel="noopener">
+          GitHub Repository
+        </a>
+        <a class="btn" href="#bibtex">
+          BibTeX
+        </a>
+      </div>
+
+      <div class="doi-line">
+        DOI: <a href="https://doi.org/10.13140/RG.2.2.15922.85446" target="_blank" rel="noopener">10.13140/RG.2.2.15922.85446</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="stats" aria-label="Headline benchmark results">
+      <div class="stat-card">
+        <div class="stat-val">67.5%</div>
+        <div class="stat-lbl">Pooled 0-shot SR (N=400)<br/>p = 3.7&times;10<sup>&minus;4</sup> vs. blind B0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">162.4 ms</div>
+        <div class="stat-lbl">Mean E2E CPU latency<br/>M2 Hybrid Gate (&tau;=0.05)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">208.8 / 256</div>
+        <div class="stat-lbl">Matched N=300 RankMe<br/>(26.4 after mean-pool)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">99.5%&ndash;100%</div>
+        <div class="stat-lbl">Synthetic 1-block trigger<br/>Ch. 2 / Ch. 12 safety guard</div>
+      </div>
+    </div>
+
+    <section id="abstract">
+      <h2>Abstract</h2>
+      <p class="abstract">
+        Embodied agents in open-world 3D environments such as Minecraft face a trade-off between local resolution and spatial horizon: 2D RGB lacks metric depth, while uniform 3D voxel grids scale cubically. We introduce <strong>Squared Sense</strong>, an egocentric 3D perception and short-horizon state integration framework over three concentric multi-Level-of-Detail (multi-LOD) voxel shells. A Siamese 3D ConvNeXt with coordinate channels and Squeeze-and-Excitation feeds a VICReg-regularized Spatial JEPA. At inference, a zero-parameter Event-Driven Shell Gate skips static shells (up to 97.5%, or 39.9&times;, perception FLOP reduction under mean-only gating at &tau;<sub>gate</sub>=0.20). A Hybrid Safety Gate preserves 99.5%&ndash;100.0% trigger recall under synthetic single-block perturbations on max-pooled safety channels (Ch.&nbsp;2 Hazard and Ch.&nbsp;12 Lethal Drop, vs. 0.0%&ndash;8.5% for mean-L<sub>1</sub> gating) with zero accuracy loss on N=100 closed-loop <strong>RL1</strong> episodes. Over a shared frozen backbone (N=100 episodes/cell, 95% Wilson CIs), the matched 390-update static policy (<strong>M2<sub>390</sub></strong>) reaches 68.0% <strong>RL1</strong> success (p=0.081 vs. blind <strong>B0</strong> at 55.0%) and 67.5% pooled zero-shot unseen-biome success (N=400, p=3.7&times;10<sup>&minus;4</sup> vs. <strong>B0</strong> at 55.0%; mean SPL 0.491 vs. 0.549), outperforming Dual-LSTM <strong>M1</strong> (43.5% pooled). On CPU (batch size 1), the Hybrid Safety Gate (&tau;<sub>gate</sub>=0.05) achieves <em>mean</em> end-to-end latencies of 162.4&nbsp;ms (<strong>M2</strong>, paired p<sub>95</sub>=343.2&nbsp;ms) and 187.9&nbsp;ms (<strong>M1</strong>, paired p<sub>95</sub>=377.2&nbsp;ms), meeting the 200&nbsp;ms (5&nbsp;Hz) mean budget.
+      </p>
+    </section>
+
+    <section id="architecture">
+      <h2>Architecture Overview</h2>
+      <figure>
+        <img src="assets/fig_architecture_overview.png" alt="Squared Sense end-to-end architecture diagram showing multi-LOD voxelizer, Hybrid Safety Gate, Siamese 3D ConvNeXt, 4-layer Pre-LN Transformer, mean-pool bottleneck, M2 policy head, and M1 Dual-LSTM branch." />
+        <figcaption>
+          End-to-end Squared Sense pipeline with tensor shapes and matched N=300 RankMe values on the same validation frames (full 57,600-token RankMe: ConvNeXt 87.1, Transformer 249.0). <strong>M2</strong> uses the static perception branch (259-D policy input), while <strong>M1</strong> adds the Dual-LSTM integrator (451-D) over the same frozen spatial backbone. Dashed blocks are training-only.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="results">
+      <h2>Closed-Loop Navigation Results (N = 100 / cell)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Task / Biome</th>
+              <th>B0 Blind (SR / Steps)</th>
+              <th>M2<sub>390</sub> (SR / Steps)</th>
+              <th>M1 LSTM (SR / Steps)</th>
+              <th>M2<sub>390</sub> vs. B0</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>RL1 (In-Dist.)</td>
+              <td>55.0% / 110.0</td>
+              <td><strong>68.0%</strong> / 79.1</td>
+              <td>52.0% / 108.5</td>
+              <td>+13 pp (p=0.081), &minus;28% steps</td>
+            </tr>
+            <tr>
+              <td>Dripstone Caves (0-shot)</td>
+              <td>51.0% / 122.2</td>
+              <td><strong>65.0%</strong> / 82.4</td>
+              <td>30.0% / 162.0</td>
+              <td>+14 pp (p=0.062), &minus;33% steps</td>
+            </tr>
+            <tr>
+              <td>Forest Biome (0-shot)</td>
+              <td>63.0% / 95.5</td>
+              <td><strong>65.0%</strong> / 92.5</td>
+              <td>42.0% / 134.2</td>
+              <td>+2 pp (p=0.88), &minus;3% steps</td>
+            </tr>
+            <tr>
+              <td>Lush Caves (0-shot)</td>
+              <td>46.0% / 137.1</td>
+              <td><strong>69.0%</strong> / 76.5</td>
+              <td>39.0% / 144.2</td>
+              <td>+23 pp (p=0.0016), &minus;44% steps</td>
+            </tr>
+            <tr>
+              <td>Stony Peaks (0-shot)</td>
+              <td>60.0% / 102.9</td>
+              <td><strong>71.0%</strong> / 81.2</td>
+              <td>63.0% / 97.0</td>
+              <td>+11 pp (p=0.14), &minus;21% steps</td>
+            </tr>
+            <tr class="pooled">
+              <td>Pooled 4 Biomes (N=400)</td>
+              <td>55.0% / 114.5</td>
+              <td>67.5% / 83.1</td>
+              <td>43.5% / 134.4</td>
+              <td>+12.5 pp (p=3.7&times;10<sup>&minus;4</sup>), &minus;27%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">
+        All p-values are two-sided Fisher&rsquo;s exact tests. Pooled unseen-biome mean SPL: 0.491 (<strong>M2<sub>390</sub></strong>) vs. 0.549 (<strong>B0</strong>), reflecting longer Stage 1&ndash;2 targets reached by the active evaluation curriculum. Secondary early-peak <strong>M2</strong> (BC + 3 updates): 73.0% RL1, 66.0% pooled unseen (SPL 0.618). Additional occlusion checks: RL2 (5 targets, 50% occlusion) 25.0% <strong>M2</strong> vs. 2.0% <strong>M1</strong> (p=1.3&times;10<sup>&minus;6</sup>); RL3-Beacon (100% occlusion) 17.0% <strong>M1</strong> vs. 9.0% <strong>M2</strong> (p=0.140, non-significant).
+      </p>
+    </section>
+
+    <section id="systems">
+      <h2>CPU Latency &amp; Event-Driven Gating</h2>
+      <figure>
+        <img src="assets/fig_systems_pareto.png" alt="Steady-state CPU end-to-end latency with connected p50-p95 range whiskers and mean-only gating Pareto frontier." />
+        <figcaption>
+          (a) Steady-state CPU end-to-end latency (batch size 1, 20 warmup &rarr; 200 timed steps) with connected p<sub>50</sub>&ndash;p<sub>95</sub> whiskers against the 200&nbsp;ms (5&nbsp;Hz) mean budget. (b) Mean-only gating Pareto frontier on RL1 (M1, N=20, seed 1000). The synthetic 1-block gate-trigger test (200 real LOD-0 pairs with injected 1-voxel edits) is a unit-level gate-sensitivity test rather than closed-loop lava avoidance.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="bibtex">
+      <h2>Citation</h2>
+      <div class="cite-box" id="bibtex-code"><button class="copy-btn" type="button" onclick="copyBibtex()">Copy</button>@inproceedings{mishra2027squaredsense,
+  author    = {Mishra, Aryan and Sharma, Krishna},
+  title     = {Squared Sense: Multi-LOD 3D Voxel Representation Learning for Embodied World Models},
+  booktitle = {Proceedings of IRIS 2027 (Lecture Notes in Electrical Engineering)},
+  publisher = {Springer Nature},
+  year      = {2027},
+  doi       = {10.13140/RG.2.2.15922.85446},
+  url       = {https://doi.org/10.13140/RG.2.2.15922.85446}
+}</div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        <strong>Squared Sense</strong> &middot;
+        <a href="https://doi.org/10.13140/RG.2.2.15922.85446" target="_blank" rel="noopener">DOI</a> &middot;
+        <a href="squared_sense_revised.pdf" target="_blank" rel="noopener">PDF</a> &middot;
+        <a href="https://github.com/Squared-Sense/Squared-Sense-World-Model" target="_blank" rel="noopener">GitHub</a>
+      </p>
+      <p>Birla Institute of Technology and Science (BITS) Pilani, India</p>
+    </div>
+  </footer>
+
+  <script>
+    function copyBibtex() {
+      const box = document.getElementById("bibtex-code");
+      const btn = box.querySelector(".copy-btn");
+      const text = box.innerText.replace(/^Copy\s*\n?|^Copied!\s*\n?/, "").trim();
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy"; }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
